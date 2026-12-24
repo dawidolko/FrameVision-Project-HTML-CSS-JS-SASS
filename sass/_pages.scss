@@ -311,6 +311,7 @@
 
 .lightbox__stage {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   grid-template-columns: 76px minmax(0, 1fr) 76px;
   place-items: center;
   min-height: 0;
@@ -708,6 +709,7 @@
 }
 
 .calendar {
+  align-self: start;
   max-width: 420px;
   padding: 12px;
   border: 1px solid var(--line);

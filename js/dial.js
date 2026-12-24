@@ -3,7 +3,8 @@
  * slider for assistive technology, and answers to dragging, tapping a value,
  * the two step buttons and the arrow, Home and End keys.
  */
-const STEP = 64;
+/* Width of one value on the scale, the same as in the stylesheet. */
+const STEP = 56;
 
 export class Dial {
   constructor(root, { values, label, onChange }) {

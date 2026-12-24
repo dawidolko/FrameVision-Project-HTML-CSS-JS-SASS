@@ -54,7 +54,7 @@ function sheet() {
   });
   dialog.addEventListener("close", () => open.setAttribute("aria-expanded", "false"));
   dialog.querySelector("[data-sheet-close]").addEventListener("click", () => dialog.close());
-  matchMedia("(min-width: 1000px)").addEventListener("change", (event) => event.matches && dialog.open && dialog.close());
+  matchMedia("(min-width: 1080px)").addEventListener("change", (event) => event.matches && dialog.open && dialog.close());
 }
 
 function theme() {

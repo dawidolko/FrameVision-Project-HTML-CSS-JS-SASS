@@ -41,7 +41,8 @@ export class Finder {
     this.sceneId = "studio";
     this.tripod = false;
     this.auto = true;
-    this.settings = { ...SCENES.studio.settings };
+    this.lab = Boolean(this.find("[data-assignments]"));
+    this.settings = this.defaults();
     this.spot = POINTS[SCENES.studio.point];
     this.roll = read(ROLL_KEY, []).slice(0, ROLL_SIZE);
     this.done = new Set(read(DONE_KEY, []));
@@ -58,6 +59,11 @@ export class Finder {
 
   get scene() {
     return SCENES[this.sceneId];
+  }
+
+  /* The simulator starts from a plain middle setting, so that no assignment is solved for the visitor. */
+  defaults() {
+    return { ...this.scene.settings, ...(this.lab ? { aperture: 5.6 } : {}) };
   }
 
   async start() {
@@ -197,7 +203,7 @@ export class Finder {
 
   async setScene(id, settings) {
     this.sceneId = id;
-    this.settings = { ...(settings || this.scene.settings) };
+    this.settings = settings ? { ...settings } : this.defaults();
     if (!settings) this.spot = POINTS[this.scene.point];
     if (id === "barber" && !settings) this.setTripod(false);
     this.root.dataset.scene = id;
@@ -273,7 +279,7 @@ export class Finder {
 
     const depth = depthOfField(this.scene.focal, aperture, distance);
     const metres = (value) => (value === Infinity ? "the horizon" : `${value.toFixed(2)} m`);
-    this.text("depth", depth.far === Infinity ? "to the horizon" : depth.total < 1 ? `${Math.round(depth.total * 100)} cm` : `${depth.total.toFixed(1)} m`);
+    this.text("depth", depth.far === Infinity ? "to the horizon" : depth.total < 1 ? `${(depth.total * 100).toFixed(depth.total < 0.2 ? 1 : 0)} cm` : `${depth.total.toFixed(1)} m`);
     this.text("depth-range", `Sharp from ${metres(depth.near)} to ${metres(depth.far)}`);
     this.text("lens", `${this.scene.focal} mm`);
     const shake = shakeShare(this.scene.focal, shutter, this.tripod);

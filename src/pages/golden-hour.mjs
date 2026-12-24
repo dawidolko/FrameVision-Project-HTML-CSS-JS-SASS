@@ -4,7 +4,7 @@ import { crumbs, faq, faqLd, ICON, photo } from "../parts.mjs";
 
 const QUESTIONS = [
   ["What is the golden hour in photography?", "The time shortly after sunrise and before sunset when the sun stands low. Its light passes through more air, which makes it warmer and softer. This page counts from 4 degrees under the horizon to 6 degrees over it."],
-  ["How long does the golden hour last?", "It depends on the season and the latitude. In Kraków it takes a little over an hour in March and up to an hour and a half around midsummer. Close to the equator it is shorter."],
+  ["How long does the golden hour last?", "It depends on the season and the latitude. In Kraków it takes about an hour in March and September and close to an hour and twenty minutes in June and December. Close to the equator it is shorter."],
   ["Is the golden hour the same as the blue hour?", "No. The blue hour comes when the sun is between about 4 and 8 degrees under the horizon and the light has no direction. It suits cities and lit windows more than faces."],
   ["Does the golden hour work when it is cloudy?", "Clouds take away the colour but leave soft, even light, which is easy to work with. Watch the edge of the clouds: the sun often comes through in the last ten minutes."],
 ];

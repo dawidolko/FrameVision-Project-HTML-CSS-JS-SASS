@@ -1,19 +1,19 @@
 <p align="center">
-  <a href="https://framevision.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="FrameVision: frontend. One page, five sections, no framework" width="100%"></a>
+  <a href="https://framevision.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="FrameVision: a studio portrait seen through a working viewfinder" width="100%"></a>
 </p>
 
 # FrameVision
 
-> 📸 **One page, five sections, no framework** — a photography studio site where the scroll animations and the booking modal are hand-written
+> 📸 **A photography studio you can look through**: turn the aperture, shutter and ISO rings and the picture reacts as in a real camera
 
-**FrameVision** is a single-page site for a photography studio: opening header, about, services, team and contact. Sections reveal as they enter the viewport, the navigation gains a background once you scroll past the header, a scroll-to-top button appears after 450 pixels, and a booking modal collects a name and a phone number with its own validation.
+**FrameVision** is a demonstration site of a photography studio. Its hero is a working viewfinder: tap to focus, change the exposure, press the shutter and keep the pictures on a roll. Around it stand a gallery, a session planner, an exposure simulator with assignments and a golden hour calculator.
 
-All of it is vanilla JavaScript and SCSS — no framework, no animation library, no build step beyond compiling the stylesheet.
+It is written in HTML, SCSS and vanilla JavaScript. There is no framework, no tracker and no request to another host.
 
 ![HTML5](https://img.shields.io/badge/HTML5-semantic-E34F26?logo=html5&logoColor=white)
 ![Sass](https://img.shields.io/badge/Sass-SCSS-CC6699?logo=sass&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
-![WebP](https://img.shields.io/badge/Images-WebP%20%2B%20fallback-0A84FF)
+![WebGL](https://img.shields.io/badge/WebGL-2-990000?logo=webgl&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 **[Live site](https://framevision.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
@@ -22,34 +22,41 @@ All of it is vanilla JavaScript and SCSS — no framework, no animation library,
 
 ## 🎯 Key Features
 
-- **Reveal animations written by hand** — elements marked `.reveal`, `.move` and `.moves` are checked against the viewport on scroll, each with its own trigger distance. No IntersectionObserver polyfill, no library.
-- **A navigation that reacts to position** — the bar picks up a background after 50 pixels of scroll, so the opening photograph is not covered by a solid strip.
-- **A burger menu that closes itself** — tapping any link inside the open menu closes it, which is the behaviour people expect and the one most hand-rolled menus forget.
-- **A booking modal with validation** — name and phone are checked before submission and the fields are cleared on each open, so a second booking never starts with the previous person's details.
-- **A scroll-to-top button that stays out of the way** — it only appears once there is something to scroll back from.
-- **WebP with a JPG fallback** — every photograph ships in both formats.
-- **SCSS split by breakpoint** — colours, sizes and mixins as partials, with `_small`, `_medium` and `_large` holding the responsive rules rather than scattering media queries.
-- **Skip link and landmarks** — `#main-content` and named sections make keyboard navigation work.
+- **A viewfinder with real optics.** The size of the blur at every point comes from the focal length, the aperture and the focus distance. The room and the sitter are blurred separately, so edges stay clean. Slow shutter speeds add hand shake, high ISO adds grain.
+- **A light meter and an automatic mode** that keeps the exposure while the aperture moves.
+- **A roll of eight pictures** on the device. Each one can be saved as a 1500 by 1000 pixel JPEG or used to bring its settings back.
+- **Four assignments** on the simulator page, checked from the settings themselves.
+- **A gallery** with filters kept in the address and a lightbox for mouse, swipe and keyboard.
+- **A session planner** with a keyboard calendar. Studio times follow the opening hours, outdoor times end with the light of the chosen city. The plan can be printed, copied or saved as a calendar file. Nothing is sent.
+- **A golden hour calculator** after the NOAA solar equations, for eight cities and any day.
+- **Light and dark theme**, installable as an app, usable from the keyboard, still when motion is reduced.
 
 ---
 
-## 🧩 The Page
+## 🧩 Pages
 
-| Section      | What it does                                              |
-| ------------ | --------------------------------------------------------- |
-| **Header**   | Full-bleed photograph with the booking call to action.     |
-| **About**    | The studio, revealed on scroll.                            |
-| **Services** | What is offered, as cards.                                 |
-| **Team**     | The photographers.                                         |
-| **Contact**  | Details and the booking modal.                             |
+| Address          | What it does                                               |
+| ---------------- | ---------------------------------------------------------- |
+| `/`              | The viewfinder and the way into the other pages.           |
+| `/gallery/`      | Thirteen photographs with notes.                           |
+| `/sessions/`     | Five kinds of session, compared.                           |
+| `/plan/`         | The session planner.                                       |
+| `/exposure/`     | The simulator with assignments and theory.                 |
+| `/golden-hour/`  | The light of any day.                                      |
+| `/what-to-wear/` | Clothes and colours for portraits.                         |
+| `/studio/`       | Room, team, hours, and what is made up on this site.       |
 
 ---
 
 ## 🖼️ Screenshots
 
 <p align="center">
-  <img src="docs/readme/desktop.webp" alt="FrameVision on a desktop screen" width="74%">
+  <img src="docs/readme/desktop.webp" alt="FrameVision on a desktop screen: headline, viewfinder and rings" width="74%">
   <img src="docs/readme/mobile.webp" alt="FrameVision on a phone" width="22%">
+</p>
+<p align="center">
+  <img src="docs/readme/simulator.webp" alt="Exposure simulator in the dark theme" width="49%">
+  <img src="docs/readme/planner.webp" alt="Session planner with calendar and summary" width="49%">
 </p>
 
 ---
@@ -57,54 +64,43 @@ All of it is vanilla JavaScript and SCSS — no framework, no animation library,
 ## 🎬 Demo
 
 <p align="center">
-  <img src="docs/readme/demo.webp" alt="FrameVision: a short scroll through the live site" width="80%">
+  <img src="docs/readme/demo.webp" alt="The aperture opens and closes, then the scene changes to a barber shop at night" width="80%">
 </p>
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Technology       | Role                                                       |
-| ---------------- | ---------------------------------------------------------- |
-| **HTML5**        | Semantic single-page markup with landmarks.                |
-| **SCSS**         | Variables, mixins and one partial per breakpoint.          |
-| **JavaScript**   | Scroll effects, burger menu, modal and validation.         |
-| **Font Awesome** | Icon set.                                                  |
+| Technology     | Role                                                          |
+| -------------- | ------------------------------------------------------------- |
+| **HTML5**      | Finished pages in the repository, built from parts in `src/`. |
+| **SCSS**       | Tokens, controls and one partial for each area.               |
+| **JavaScript** | ES modules without a bundler.                                 |
+| **WebGL 2**    | One fragment shader for blur, shake, exposure and grain.      |
+| **node:test**  | Logic tests and checks of the built pages.                    |
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-
-- Any static web server (or just a browser)
-- Sass, if you intend to change the styles
-
-### 1. Clone the repository
+Node.js 20 or newer is needed only to change the site. To look at it, any static server will do.
 
 ```bash
 git clone https://github.com/dawidolko/FrameVision-Project-HTML-CSS-JS-SASS.git
 cd FrameVision-Project-HTML-CSS-JS-SASS
+npm install
+npm run build    # writes the pages, css/main.css, sitemap.xml and llms.txt
+npm start        # http://localhost:4361
+npm test
 ```
 
-### 2. Open it
-
-```bash
-open index.html          # or serve the directory
-python3 -m http.server   # http://localhost:8000
-```
-
-### 3. Work on the styles
-
-```bash
-sass --watch sass/main.scss css/style.css
-```
+GitHub Pages serves the repository root, so commit the built files together with the source. `tools/og.mjs` makes the social pictures, the icons and the README screenshots again.
 
 ---
 
 ## ♿ Accessibility
 
-An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
+The rings are sliders with arrow keys, the focus points a radio group, the calendar a grid. An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device.
 
 ---
 
@@ -112,18 +108,21 @@ An accessibility panel in the corner of every page changes text size, contrast, 
 
 ```
 FrameVision-Project-HTML-CSS-JS-SASS/
-├── index.html        # the whole page: header, about, services, team, contact
+├── src/              # page parts and pages, joined by the build
+├── tools/            # build, local server, pictures
+├── sass/             # tokens, base, controls, frame, finder, pages, print
 ├── js/
-│   └── main.js       # nav background, burger, scroll-to-top, reveals, booking modal
-├── sass/
-│   ├── main.scss     # entry point
-│   ├── _colors.scss  _sizes.scss  _mixins.scss
-│   └── _small.scss  _medium.scss  _large.scss
-├── css/              # compiled stylesheet
-├── img/              # photographs, WebP + JPG
-├── icons/            # section icons
-└── robots.txt
+│   ├── lib/          # exposure, scenes, sun, session: pure and tested
+│   ├── lens.js       # WebGL renderer
+│   ├── finder.js     # viewfinder, roll, assignments
+│   └── gallery.js  planner.js  calendar.js  light.js  ui.js
+├── tests/            # logic and page checks
+├── img/photos/       # web sizes, img/originals/ holds the sources
+├── */index.html      # built pages
+└── docs/seo.md       # which page answers which search
 ```
+
+The typeface is [Instrument Sans](https://github.com/Instrument/instrument-sans) under the SIL Open Font License, see `fonts/OFL-instrument-sans.txt`.
 
 ---
 

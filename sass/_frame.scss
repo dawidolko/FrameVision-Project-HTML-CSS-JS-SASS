@@ -10,8 +10,12 @@
 .site-header__row {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 12px;
   height: var(--head);
+
+  @media (min-width: 1000px) {
+    gap: 32px;
+  }
 }
 
 .logo {
@@ -42,7 +46,7 @@
   display: none;
   gap: 4px;
 
-  @media (min-width: 1000px) {
+  @media (min-width: 1080px) {
     display: flex;
   }
 }
@@ -99,7 +103,7 @@
 }
 
 .site-header__menu {
-  @media (min-width: 1000px) {
+  @media (min-width: 1080px) {
     display: none;
   }
 }
@@ -112,6 +116,34 @@
 
   .site-header__plan {
     padding-inline: 14px;
+  }
+
+  .site-header__menu {
+    margin-right: -10px;
+  }
+}
+
+@media (max-width: 379px) {
+  .site-header__row {
+    gap: 8px;
+  }
+
+  .site-header .logo {
+    gap: 8px;
+    font-size: 1.125rem;
+  }
+
+  .site-header__plan {
+    margin-left: 0;
+    padding-inline: 11px;
+    font-size: 0.9375rem;
+  }
+}
+
+/* The narrowest phones keep the logo and the menu; the button is in the menu. */
+@media (max-width: 349px) {
+  .site-header__plan {
+    display: none;
   }
 }
 
@@ -311,6 +343,7 @@
 
 .site-footer__top {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px;
 
   @media (min-width: 1000px) {
@@ -357,6 +390,30 @@
 
   .icon--solid {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer__buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    .button {
+      padding-inline: 10px;
+      font-size: 0.9375rem;
+      white-space: nowrap;
+    }
+
+    .sk-install {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: 349px) {
+  .site-footer__buttons,
+  .sheet__support {
+    grid-template-columns: 1fr;
   }
 }
 

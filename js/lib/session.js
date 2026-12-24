@@ -6,11 +6,11 @@
 import { clock, lightTimes } from "./sun.js";
 
 export const KINDS = [
-  { id: "portrait", name: "Portrait", minutes: 60, extra: 10, max: 3, places: ["studio", "outdoors"], frames: "10 to 15" },
-  { id: "headshot", name: "Business headshots", minutes: 30, extra: 15, max: 20, places: ["studio", "yours"], frames: "3 to 5 each" },
-  { id: "family", name: "Family", minutes: 75, extra: 5, max: 12, places: ["studio", "outdoors", "yours"], frames: "20 to 30" },
-  { id: "wedding", name: "Wedding", minutes: 480, extra: 0, max: 200, places: ["yours"], frames: "300 to 500" },
-  { id: "product", name: "Product", minutes: 120, extra: 12, max: 40, places: ["studio"], frames: "4 of each item", unit: "items" },
+  { id: "portrait", name: "Portrait", title: "Portrait session", minutes: 60, extra: 10, max: 3, places: ["studio", "outdoors"], frames: "10 to 15" },
+  { id: "headshot", name: "Business headshots", title: "Headshot session", minutes: 30, extra: 15, max: 20, places: ["studio", "yours"], frames: "3 to 5 each" },
+  { id: "family", name: "Family", title: "Family session", minutes: 75, extra: 5, max: 12, places: ["studio", "outdoors", "yours"], frames: "20 to 30" },
+  { id: "wedding", name: "Wedding", title: "Wedding day", minutes: 480, extra: 0, max: 200, places: ["yours"], frames: "300 to 500" },
+  { id: "product", name: "Product", title: "Product session", minutes: 120, extra: 12, max: 40, places: ["studio"], frames: "4 of each item", unit: "items" },
 ];
 
 export const PLACES = [
@@ -107,7 +107,7 @@ export function summaryText(plan, city) {
   const minutes = duration(plan);
   const place = PLACES.find((item) => item.id === plan.place);
   const lines = [
-    `${kind.name} session`,
+    kind.title,
     `${longDate(plan.date)}, ${clock(plan.time)} to ${clock(plan.time + minutes)} (${lengthLabel(minutes)})`,
     plan.place === "outdoors" ? `Outdoors, ${city.name}` : place.name,
     `${kind.unit ? "Items" : "People"}: ${plan.people}`,
@@ -155,7 +155,7 @@ export function calendarFile(plan, city, stamp) {
     `DTSTAMP:${stamp}`,
     `DTSTART:${at(plan.time)}`,
     `DTEND:${at(plan.time + duration(plan))}`,
-    `SUMMARY:${escapeIcs(`${kindOf(plan.kind).name} session (plan)`)}`,
+    `SUMMARY:${escapeIcs(`${kindOf(plan.kind).title} (plan)`)}`,
     `DESCRIPTION:${escapeIcs(summaryText(plan, city))}`,
     "END:VEVENT",
     "END:VCALENDAR",

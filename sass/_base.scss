@@ -160,7 +160,7 @@ main:focus {
 }
 
 .band {
-  padding-block: clamp(56px, 8vw, 112px);
+  padding-block: clamp(52px, 6.5vw, 96px);
 }
 
 .band > h2,
@@ -173,6 +173,8 @@ main:focus {
   color: var(--band-ink);
 
   p,
+  .duo p,
+  &.band p,
   span {
     color: var(--band-muted);
   }
@@ -212,8 +214,17 @@ main:focus {
   }
 }
 
+/* Questions: the heading keeps the left edge of the page, the answers take the wide column. */
 .narrow {
-  max-width: calc(820px + 2 * var(--gutter));
+  @media (min-width: 900px) {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: 40px;
+
+    .after {
+      grid-column: 2;
+    }
+  }
 }
 
 .duo {

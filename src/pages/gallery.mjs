@@ -2,19 +2,19 @@
 import { crumbs, ICON, photo, PHOTOS, SITE } from "../parts.mjs";
 
 const SHOTS = [
-  ["studio-portrait", "portrait", "portrait", "Denim in the white room", "Studio, 85 mm, wide open. The softboxes behind fall out of focus."],
-  ["hat", "portrait", "portrait", "The hat", "Window light from the left, plain wall far behind."],
-  ["barber", "work", "headshot", "Friday, last customer", "One lamp overhead and a fast lens. Nobody posed."],
-  ["camora", "place", "product", "Barber shop at night", "Tripod, small aperture, a long time. Only the neon and the lamps light the room."],
-  ["shades", "portrait", "portrait", "Blue hour", "Deep shade, exposed for the skin, the rest left dark."],
-  ["glasses", "portrait", "headshot", "Headshot, grey paper", "Large softbox at 45 degrees and a reflector under the chin."],
-  ["room", "studio", "family", "The studio, morning", "Two windows, paper backdrop, softboxes on rails."],
-  ["window", "work", "portrait", "Through the window", "Black and white hides the traffic light reflected in the glass."],
-  ["denim", "portrait", "portrait", "Hard light", "Low sun through wooden slats. Shadows with an edge."],
-  ["chairs", "place", "product", "Four chairs", "Available light, camera at knee height so the chairs stand tall."],
-  ["photographer", "work", "wedding", "Behind the camera", "Taken in a break between two set-ups."],
+  ["studio-portrait", "portrait", "portrait", "Denim in the white room", "Two photographs in one: the portrait from Hard light, set into the white studio for the viewfinder on the home page."],
+  ["hat", "portrait", "portrait", "The hat", "Dark hat, dark beard, one strong colour. The eyes are the brightest point, so you look there first."],
+  ["barber", "work", "headshot", "Friday, last customer", "The lamp in the picture is also the light of the picture. The barber laughs because nobody asked for a smile."],
+  ["camora", "place", "product", "Barber shop at night", "Only the neon and the lamps light the room. A scene like this needs a tripod or a high ISO."],
+  ["shades", "portrait", "portrait", "Blue hour", "Exposed for the skin, with the rest left dark. The cold colour does the work of a backdrop."],
+  ["glasses", "portrait", "headshot", "Headshot, grey paper", "Even light on both cheeks and a plain ground. No reflection in the glasses, because the light stands high."],
+  ["room", "studio", "family", "The studio, morning", "Paper backdrop, softboxes, wooden floor. The simulator uses this room."],
+  ["window", "work", "portrait", "Through the window", "Without colour the glass, the letters and the two people become one drawing of light and dark."],
+  ["denim", "portrait", "portrait", "Hard light", "Direct sun gives shadows with an edge. The raised hand and the turned face keep them off the eyes."],
+  ["chairs", "place", "product", "Four chairs", "Nobody in the picture, and yet it is about people. The worn floor tells how many have sat here."],
+  ["photographer", "work", "wedding", "Behind the camera", "One eye behind the camera, one in front of it. Focus lies on the eye, the lens is already soft."],
   ["seamless", "studio", "product", "Before the first frame", "White paper swept to the floor, so there is no line behind the subject."],
-  ["smile", "portrait", "headshot", "Headshot, same light", "The same set-up as for the whole team, so the pictures match."],
+  ["smile", "portrait", "headshot", "Headshot, same light", "Same ground, same light, same distance as the first headshot, so the two can stand side by side."],
 ];
 const FILTERS = [["all", "All"], ["portrait", "Portraits"], ["work", "At work"], ["place", "Places"], ["studio", "The studio"]];
 
@@ -22,7 +22,7 @@ export default {
   path: "/gallery/",
   name: "Gallery",
   title: "Portrait and Studio Photography Gallery | FrameVision",
-  description: "Portraits, people at work, interiors and the studio itself: thirteen photographs with notes on the light, in a gallery that works from the keyboard.",
+  description: "Portraits, people at work, interiors and the studio itself: thirteen photographs with notes on the light in a gallery that works from the keyboard.",
   og: "gallery",
   ogAlt: "Photographs from the gallery side by side",
   scripts: ["gallery.js"],
@@ -54,7 +54,7 @@ export default {
         </ul>
       </section>
       <section class="band wrap duo">
-        <div><h2>How these were lit</h2><p>Most portraits here use one large light and one reflector. The interiors use no added light at all, only a tripod and patience. Every photograph carries a short note, open one to read it.</p></div>
+        <div><h2>Read the light</h2><p>Look at the shadow under the nose and the bright point in the eye: together they tell where the light stood and how large it was. Every photograph carries a short note, open one to read it.</p></div>
         <div><h2>Try it yourself</h2><p>The simulator has the same white room and the same barber shop. Open the aperture and watch the softboxes melt.</p><a class="more" href="/exposure/">Open the exposure simulator ${ICON.arrow}</a></div>
       </section>
       <dialog class="lightbox" id="lightbox" aria-label="Photograph">

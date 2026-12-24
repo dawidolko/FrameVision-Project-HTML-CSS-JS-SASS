@@ -110,7 +110,7 @@ if (form) {
     const kind = kindOf(plan.kind);
     const minutes = duration(plan);
     const put = (name, value) => sheet.querySelectorAll(`[data-out="${name}"]`).forEach((node) => (node.textContent = value));
-    put("kind", `${kind.name} session`);
+    put("kind", kind.title);
     put("date", longDate(plan.date));
     put("time", ready ? `${clock(plan.time)} to ${clock(plan.time + minutes)}` : "Choose another day");
     put("length", lengthLabel(minutes));
