@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "FrameVision Studio",
+  "name": "FrameVision",
   "short_name": "FrameVision",
-  "description": "FrameVision photo studio demo site: services, team and contact.",
+  "description": "A photography studio demonstration with a working viewfinder, a gallery and a session planner.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#171717",
-  "theme_color": "#171717",
+  "background_color": "#e9eceb",
+  "theme_color": "#e9eceb",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -27,6 +27,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Exposure simulator",
+      "url": "/exposure/"
+    },
+    {
+      "name": "Session planner",
+      "url": "/plan/"
+    },
+    {
+      "name": "Golden hour",
+      "url": "/golden-hour/"
     }
   ]
 }

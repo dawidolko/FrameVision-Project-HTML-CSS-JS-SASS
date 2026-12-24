@@ -1,0 +1,16 @@
+{
+  "name": "framevision",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Demonstration site of a photography studio with a working viewfinder",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}
