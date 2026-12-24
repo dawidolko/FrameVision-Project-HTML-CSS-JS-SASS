@@ -1,4 +1,11 @@
-/* The viewfinder: picture, readings, rings, shutter, roll and assignments. */
+/*
+ * The viewfinder: picture, readings, rings, shutter, roll and assignments.
+ * On a phone the picture stays in sight while the rings below it are turned.
+ * On wide screens the words stand beside the picture and the rings run under
+ * both; the simulator page keeps the assignments on the right.
+ */
+@use "tokens" as *;
+
 .hero {
   display: grid;
   gap: 24px;
@@ -6,7 +13,7 @@
 }
 
 .hero__text h1 {
-  font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4rem);
+  font-size: clamp(1.9375rem, 0.5rem + 2.85vw, 3.25rem);
 }
 
 .hero__text .lead {
@@ -42,7 +49,6 @@
   min-width: 0;
   margin-inline: calc(-1 * var(--gutter));
 
-  /* On a phone the picture stays in sight while the rings below it are turned. */
   @media (max-width: 699px) {
     position: sticky;
     z-index: 5;
@@ -331,7 +337,6 @@
   grid-template-columns: 44px minmax(0, 1fr) 44px;
   height: 52px;
   border: 1px solid var(--edge);
-  border-radius: 8px;
   background: var(--raised);
 }
 
@@ -340,7 +345,6 @@
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: 7px;
   background: none;
   color: var(--ink);
   cursor: pointer;
@@ -369,7 +373,6 @@
   user-select: none;
   -webkit-user-select: none;
 
-  /* The fixed mark the scale is read against. */
   &::before {
     content: "";
     position: absolute;
@@ -382,7 +385,6 @@
     border-bottom: 0;
   }
 
-  /* Values run out softly at both ends. */
   &::after {
     content: "";
     position: absolute;
@@ -422,7 +424,6 @@
     font-variant-numeric: tabular-nums;
     transition: color var(--fast);
 
-    /* Third-stop engraving between the values. */
     &::after {
       content: "";
       position: absolute;
@@ -686,10 +687,9 @@
   }
 }
 
-/* Wide screens: the words stand beside the picture and the rings run under both. */
 @media (min-width: 1100px) {
   .hero {
-    grid-template-columns: minmax(330px, 1fr) minmax(0, min(66%, calc((100svh - 268px) * 1.5 + 40px)));
+    grid-template-columns: minmax(330px, 1fr) minmax(0, min(62%, calc((100svh - 268px) * 1.5 + 40px)));
     gap: 0 40px;
     padding-top: 0;
   }
@@ -718,11 +718,14 @@
     grid-column: 1 / -1;
   }
 
-  /* The two round buttons float over the left edge, so the rings start beside them. */
   .finder__deck {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 14px 40px;
     padding: 18px var(--gutter) 16px 92px;
+
+    @media (min-width: 1280px) {
+      padding-left: var(--gutter);
+    }
   }
 
   .dial__body {
@@ -759,11 +762,10 @@
   .finder__deck {
     margin-inline: calc((100vw - 1440px) / -2 - var(--gutter));
     padding-right: calc((100vw - 1440px) / 2 + var(--gutter));
-    padding-left: max(92px, (100vw - 1440px) / 2 + var(--gutter));
+    padding-left: calc((100vw - 1440px) / 2 + var(--gutter));
   }
 }
 
-/* The simulator page gives the picture the left side and the assignments the right. */
 .lab__side {
   display: grid;
   align-content: start;
@@ -863,7 +865,6 @@
 
   .is-done & {
     padding: 1px 8px;
-    border-radius: 4px;
     background: var(--ink);
     color: var(--ground);
     font-weight: 600;

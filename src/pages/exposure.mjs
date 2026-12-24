@@ -1,6 +1,6 @@
 /* Exposure simulator: the viewfinder with assignments and the theory beside it. */
 import { ASSIGNMENTS } from "../../js/lib/exposure.js";
-import { crumbs, faq, faqLd, ICON } from "../parts.mjs";
+import { crumbs, faq, faqLd } from "../parts.mjs";
 import { finder } from "../finder.mjs";
 
 const QUESTIONS = [
@@ -67,5 +67,5 @@ export default {
           <p>The studio is lit to about EV 8 and the barber shop to EV 5, both at ISO 100. The sitter and the room are two photographs put together for this page.</p>
         </div>
       </section>
-      <section class="band wrap narrow"><h2>Questions about exposure</h2>${faq(QUESTIONS)}<p class="after"><a class="more" href="/golden-hour/">Next: find the golden hour ${ICON.arrow}</a></p></section>`,
+      <section class="band wrap narrow"><h2>Questions about exposure</h2>${faq(QUESTIONS)}<p class="after"><a class="more" href="/golden-hour/">Find the golden hour</a></p></section>`,
 };

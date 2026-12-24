@@ -1,6 +1,7 @@
 /* Sessions: what each kind involves, with a table to compare them. */
 import { KINDS, lengthLabel, PLACES } from "../../js/lib/session.js";
-import { crumbs, faq, faqLd, ICON, KIND_PHOTO, photo } from "../parts.mjs";
+import { crumbs, faq, faqLd, KIND_PHOTO } from "../parts.mjs";
+import { shot } from "../shots.mjs";
 
 const TEXT = {
   portrait: ["One person in front of one large light. We start with ten frames that nobody will ever see, because the first ten are always stiff. After that the shoulders drop and the session begins.", ["You choose between the white room and a place outdoors", "Up to three people, or one person and a dog", "Pictures for a profile, a wall or a gift"]],
@@ -33,14 +34,14 @@ export default {
           <table class="table">
             <thead><tr><th scope="col">Session</th><th scope="col">Time from</th><th scope="col">For</th><th scope="col">Finished pictures</th><th scope="col">Where</th><th scope="col"><span class="sr">Plan</span></th></tr></thead>
             <tbody>
-              ${KINDS.map((kind) => `<tr><th scope="row"><a href="#${kind.id}">${kind.name}</a></th><td>${lengthLabel(kind.minutes)}</td><td>up to ${kind.max} ${kind.unit || (kind.id === "wedding" ? "guests" : "people")}</td><td>${kind.frames}</td><td>${kind.places.map((id) => ({ studio: "studio", outdoors: "outdoors", yours: "your place" })[id]).join(", ")}</td><td><a class="more" href="/plan/?kind=${kind.id}">Plan<span class="sr"> a ${kind.name.toLowerCase()} session</span> ${ICON.arrow}</a></td></tr>`).join("\n              ")}
+              ${KINDS.map((kind) => `<tr><th scope="row"><a href="#${kind.id}">${kind.name}</a></th><td>${lengthLabel(kind.minutes)}</td><td>up to ${kind.max} ${kind.unit || (kind.id === "wedding" ? "guests" : "people")}</td><td>${kind.frames}</td><td>${kind.places.map((id) => ({ studio: "studio", outdoors: "outdoors", yours: "your place" })[id]).join(", ")}</td><td><a class="more" href="/plan/?kind=${kind.id}">Plan<span class="sr"> a ${kind.name.toLowerCase()} session</span></a></td></tr>`).join("\n              ")}
             </tbody>
           </table>
         </div>
       </section>
       ${KINDS.map(
         (kind, i) => `<section class="wrap kind${i % 2 ? " kind--flip" : ""}" id="${kind.id}">
-        ${photo({ ...KIND_PHOTO, portrait: "denim", family: "room", wedding: "photographer" }[kind.id], { sizes: "(min-width: 900px) 40vw, 100vw" })}
+        ${shot({ ...KIND_PHOTO, portrait: "denim", family: "room", wedding: "photographer" }[kind.id], { sizes: "(min-width: 900px) 55vw, 100vw" })}
         <div class="kind__text">
           <h2>${kind.name}</h2>
           <p>${TEXT[kind.id][0]}</p>

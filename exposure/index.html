@@ -27,7 +27,8 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/framevision-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/framevision-text.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="/img/photos/studio-portrait-1500.webp" imagesrcset="/img/photos/studio-portrait-800.webp 800w, /img/photos/studio-portrait-1500.webp 1500w" imagesizes="(min-width: 1100px) 66vw, 100vw" fetchpriority="high">
     <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/main.css">
@@ -67,11 +68,11 @@
       <div class="menu-panel" id="menu-panel" hidden>
         <div class="menu-panel__row wrap">
           <ul class="menu-panel__kinds">
-            <li><a href="/sessions/#portrait"><img src="/img/photos/hat-640.webp" srcset="/img/photos/hat-400.webp 400w, /img/photos/hat-640.webp 640w" sizes="200px" width="640" height="960" alt="" loading="lazy" decoding="async"><strong>Portrait</strong><span>One person, one hour, a few good frames</span></a></li>
-            <li><a href="/sessions/#headshot"><img src="/img/photos/glasses-800.webp" srcset="/img/photos/glasses-400.webp 400w, /img/photos/glasses-800.webp 800w, /img/photos/glasses-1024.webp 1024w" sizes="200px" width="1024" height="1536" alt="" loading="lazy" decoding="async"><strong>Business headshots</strong><span>The same light for the whole team</span></a></li>
-            <li><a href="/sessions/#family"><img src="/img/photos/room-800.webp" srcset="/img/photos/room-400.webp 400w, /img/photos/room-800.webp 800w, /img/photos/room-1024.webp 1024w" sizes="200px" width="1024" height="683" alt="" loading="lazy" decoding="async"><strong>Family</strong><span>Short, loud and well timed</span></a></li>
-            <li><a href="/sessions/#wedding"><img src="/img/photos/photographer-800.webp" srcset="/img/photos/photographer-400.webp 400w, /img/photos/photographer-800.webp 800w, /img/photos/photographer-1024.webp 1024w" sizes="200px" width="1024" height="1536" alt="" loading="lazy" decoding="async"><strong>Wedding</strong><span>A full day, from the first shirt to the last dance</span></a></li>
-            <li><a href="/sessions/#product"><img src="/img/photos/seamless-800.webp" srcset="/img/photos/seamless-400.webp 400w, /img/photos/seamless-800.webp 800w, /img/photos/seamless-1024.webp 1024w" sizes="200px" width="1024" height="1024" alt="" loading="lazy" decoding="async"><strong>Product</strong><span>Clean angles on white paper</span></a></li>
+            <li><a href="/sessions/#portrait"><span class="pic"><img src="/img/photos/hat-640.webp" srcset="/img/photos/hat-400.webp 400w, /img/photos/hat-640.webp 640w" sizes="220px" width="640" height="960" alt="" loading="lazy" decoding="async"></span><strong>Portrait</strong><span>One person, one hour, a few good frames</span></a></li>
+            <li><a href="/sessions/#headshot"><span class="pic"><img src="/img/photos/glasses-800.webp" srcset="/img/photos/glasses-400.webp 400w, /img/photos/glasses-800.webp 800w, /img/photos/glasses-1024.webp 1024w" sizes="220px" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span><strong>Business headshots</strong><span>The same light for the whole team</span></a></li>
+            <li><a href="/sessions/#family"><span class="pic"><img src="/img/photos/room-800.webp" srcset="/img/photos/room-400.webp 400w, /img/photos/room-800.webp 800w, /img/photos/room-1024.webp 1024w" sizes="220px" width="1024" height="683" alt="" loading="lazy" decoding="async"></span><strong>Family</strong><span>Short, loud and well timed</span></a></li>
+            <li><a href="/sessions/#wedding"><span class="pic"><img src="/img/photos/photographer-800.webp" srcset="/img/photos/photographer-400.webp 400w, /img/photos/photographer-800.webp 800w, /img/photos/photographer-1024.webp 1024w" sizes="220px" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span><strong>Wedding</strong><span>A full day, from the first shirt to the last dance</span></a></li>
+            <li><a href="/sessions/#product"><span class="pic"><img src="/img/photos/seamless-800.webp" srcset="/img/photos/seamless-400.webp 400w, /img/photos/seamless-800.webp 800w, /img/photos/seamless-1024.webp 1024w" sizes="220px" width="1024" height="1024" alt="" loading="lazy" decoding="async"></span><strong>Product</strong><span>Clean angles on white paper</span></a></li>
           </ul>
           <div class="menu-panel__side">
             <a href="/sessions/">Compare all sessions</a>
@@ -217,7 +218,7 @@
           <details><summary><h3>What is one stop?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v12M6 12h12"/></svg></summary><p>Twice as much light, or half as much. From f/4 to f/2.8, from 1/125 to 1/60 and from ISO 200 to ISO 400 are one stop each, so any one can make up for another.</p></details>
           <details><summary><h3>Which aperture blurs the background?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v12M6 12h12"/></svg></summary><p>A low number such as f/1.4 or f/2. Distance helps as much: move the sitter away from the wall and come closer with the camera.</p></details>
           <details><summary><h3>How slow can I hold a camera by hand?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v12M6 12h12"/></svg></summary><p>As a rule of thumb, one over the focal length: 1/85 of a second or faster with an 85 mm lens. Stabilised lenses allow more, moving people allow less.</p></details>
-        </div><p class="after"><a class="more" href="/golden-hour/">Next: find the golden hour <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p></section>
+        </div><p class="after"><a class="more" href="/golden-hour/">Find the golden hour</a></p></section>
     </main>
     <footer class="site-footer">
       <div class="wrap">

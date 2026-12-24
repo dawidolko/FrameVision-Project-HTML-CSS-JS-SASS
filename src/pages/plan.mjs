@@ -28,7 +28,7 @@ export default {
         <form class="planner__form" data-planner novalidate>
           <fieldset class="field-set"><legend>What are we photographing?</legend>
             <div class="kinds">
-              ${KINDS.map((kind, i) => `<label class="kind-card"><input type="radio" name="kind" value="${kind.id}"${i ? "" : " checked"}>${photo(KIND_PHOTO[kind.id], { sizes: "160px", alt: "" })}<span class="kind-card__text"><strong>${kind.name}</strong><small>from ${lengthLabel(kind.minutes)}</small></span></label>`).join("\n              ")}
+              ${KINDS.map((kind, i) => `<label class="kind-card"><input type="radio" name="kind" value="${kind.id}"${i ? "" : " checked"}><span class="pic">${photo(KIND_PHOTO[kind.id], { sizes: "180px", alt: "" })}</span><span class="kind-card__text"><strong>${kind.name}</strong><small>from ${lengthLabel(kind.minutes)}</small></span></label>`).join("\n              ")}
             </div>
           </fieldset>
           <fieldset class="field-set"><legend>Where?</legend>

@@ -122,7 +122,7 @@ FrameVision-Project-HTML-CSS-JS-SASS/
 └── docs/seo.md       # which page answers which search
 ```
 
-The typeface is [Instrument Sans](https://github.com/Instrument/instrument-sans) under the SIL Open Font License, see `fonts/OFL-instrument-sans.txt`.
+The titles are set in a wide cut of [Hubot Sans](https://github.com/github/hubot-sans) and the text in [Source Sans 3](https://github.com/adobe-fonts/source-sans), both under the SIL Open Font License, see `fonts/OFL-framevision-display.txt` and `fonts/OFL-framevision-text.txt`.
 
 ---
 

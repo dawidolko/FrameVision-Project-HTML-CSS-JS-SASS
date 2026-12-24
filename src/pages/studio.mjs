@@ -1,5 +1,6 @@
 /* Studio: the room, the team, the hours and what is made up on this site. */
-import { crumbs, ICON, photo } from "../parts.mjs";
+import { crumbs, photo } from "../parts.mjs";
+import { shot } from "../shots.mjs";
 
 const TEAM = [
   ["glasses", "Olivia Garcia", "Headshots and families", "Talks until you forget the camera."],
@@ -21,7 +22,7 @@ export default {
         <p class="lead">Sixty square metres, two windows to the north and enough height to hang a light over a standing person.</p>
       </section>
       <section class="wrap room">
-        <figure>${photo("room", { sizes: "100vw", eager: true })}</figure>
+        ${shot("room", { sizes: "100vw", eager: true })}
         <dl class="specs">
           <div><dt>Backdrop</dt><dd>White, grey and black paper, 2.7 m wide</dd></div>
           <div><dt>Light</dt><dd>Two softboxes and one octagon on ceiling rails</dd></div>
@@ -32,7 +33,7 @@ export default {
       <section class="band wrap" id="team">
         <h2>Photographers</h2>
         <ul class="team">
-          ${TEAM.map(([id, name, role, line]) => `<li>${photo(id, { sizes: "(min-width: 800px) 33vw, 100vw", alt: `Portrait of ${name}` })}<h3>${name}</h3><p class="team__role">${role}</p><p>${line}</p></li>`).join("\n          ")}
+          ${TEAM.map(([id, name, role, line]) => `<li><div class="team__photo">${photo(id, { sizes: "(min-width: 800px) 33vw, 100vw", alt: `Portrait of ${name}` })}<div class="team__label"><h3>${name}</h3><p>${role}</p></div></div><p>${line}</p></li>`).join("\n          ")}
         </ul>
       </section>
       <section class="band wrap duo" id="contact">
@@ -44,7 +45,7 @@ export default {
           <h2>What is real here</h2>
           <p>The viewfinder, the planner and the light calculator work. The studio, its team and its hours are examples written for this site, so there is no address to visit and no number to call.</p>
           <p>For the site itself, write to the author through <a href="https://dawidolko.pl/">dawidolko.pl</a>.</p>
-          <a class="more" href="/plan/">Try the session planner ${ICON.arrow}</a>
+          <a class="more" href="/plan/">Try the session planner</a>
         </div>
       </section>`,
 };
