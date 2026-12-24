@@ -1,0 +1,284 @@
+/*
+ * What answers the pointer and the keyboard. A photograph grows slowly inside
+ * its frame, the marks of the viewfinder close in on it and the caption slides
+ * up; links draw a line; buttons fill from the left. Focus gives the same
+ * answer as hover. Without a pointer that can hover every caption stays open,
+ * and with reduced motion nothing moves, only the states change.
+ */
+@use "tokens" as *;
+
+@mixin active {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+
+  &:focus-visible {
+    @content;
+  }
+}
+
+$focus-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none'%3E%3Cpath stroke='%2314191a' stroke-width='5' d='M4 14V4h10M30 4h10v10M40 30v10H30M14 40H4V30M22 16v12M16 22h12'/%3E%3Cpath stroke='%23fff' stroke-width='2.5' d='M4 14V4h10M30 4h10v10M40 30v10H30M14 40H4V30M22 16v12M16 22h12'/%3E%3C/svg%3E") 22 22, pointer;
+
+.shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  cursor: $focus-cursor;
+
+  &::after {
+    --mark: linear-gradient(#fff 0 0);
+    content: "";
+    position: absolute;
+    inset: 12px;
+    background:
+      var(--mark) 0 0 / 22px 3px,
+      var(--mark) 0 0 / 3px 22px,
+      var(--mark) 100% 0 / 22px 3px,
+      var(--mark) 100% 0 / 3px 22px,
+      var(--mark) 0 100% / 22px 3px,
+      var(--mark) 0 100% / 3px 22px,
+      var(--mark) 100% 100% / 22px 3px,
+      var(--mark) 100% 100% / 3px 22px;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity var(--fast), transform var(--draw);
+    pointer-events: none;
+  }
+}
+
+.shot img,
+.pic img,
+.team__photo img {
+  transition: transform var(--zoom);
+}
+
+.shot__label {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  padding: 72px 28px 26px;
+  background: linear-gradient(transparent, rgb(8 11 12 / 82%));
+
+  strong {
+    @include display(800, 118%);
+    display: block;
+    font-size: clamp(1rem, 0.85rem + 0.5vw, 1.3125rem);
+    line-height: 1.15;
+  }
+}
+
+.shot__line {
+  display: grid;
+  grid-template-rows: 1fr;
+  line-height: 1.35;
+  transition: grid-template-rows var(--draw), opacity var(--draw);
+
+  > span {
+    min-height: 0;
+    padding-top: 6px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 699px) {
+  .shot__label {
+    padding: 56px 16px 14px;
+  }
+
+  .shot__line {
+    font-size: 0.9375rem;
+  }
+
+  .spread a:not(.spread__b) .shot__line {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .shot__line {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .wall .shot__label,
+  .compare .shot__label,
+  .kind .shot__label {
+    opacity: 0;
+    transform: translateY(40%);
+    transition: opacity var(--draw), transform var(--draw);
+  }
+}
+
+.shot {
+  @include active {
+    img {
+      transform: scale(1.07);
+    }
+
+    &::after {
+      opacity: 1;
+      transform: none;
+    }
+
+    .shot__label.shot__label {
+      opacity: 1;
+      transform: none;
+    }
+
+    .shot__line {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+}
+
+.rows a,
+.menu-panel__kinds a {
+  @include active {
+    .pic img {
+      transform: scale(1.09);
+    }
+  }
+}
+
+.kind-card {
+  &:has(:focus-visible) .pic img {
+    transform: scale(1.09);
+  }
+
+  @media (hover: hover) {
+    &:hover .pic img {
+      transform: scale(1.09);
+    }
+  }
+}
+
+@media (hover: hover) {
+  .team__photo:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.more,
+.rows__go .draw,
+.rows strong,
+.menu-panel__kinds strong,
+.menu-panel__side a,
+.crumbs a,
+.site-footer__nav a,
+.sheet__link,
+.linklist strong {
+  --line-at: calc(50% + 0.82em);
+  background-image: linear-gradient(var(--red-text) 0 0);
+  background-position: 0 var(--line-at);
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  transition: background-size var(--draw), color var(--fast);
+}
+
+.more,
+.rows__go .draw {
+  background-image: linear-gradient(var(--red-text) 0 0), linear-gradient(var(--edge) 0 0);
+  background-size: 0 2px, 100% 1px;
+}
+
+.rows strong,
+.rows__go .draw,
+.menu-panel__kinds strong,
+.linklist strong {
+  --line-at: 100%;
+  padding-bottom: 3px;
+}
+
+.linklist strong {
+  background-image: linear-gradient(#ff8391 0 0);
+  justify-self: start;
+}
+
+.more {
+  @include active {
+    background-size: 100% 2px, 100% 1px;
+  }
+}
+
+.menu-panel__side a,
+.crumbs a,
+.sheet__link,
+.site-footer__nav a {
+  @include active {
+    background-size: 100% 2px;
+    color: var(--ink);
+  }
+}
+
+.rows a,
+.menu-panel__kinds a,
+.linklist a {
+  @include active {
+    strong {
+      background-size: 100% 2px;
+    }
+
+    .draw {
+      background-size: 100% 2px, 100% 1px;
+    }
+  }
+}
+
+.site-nav__link {
+  @include active {
+    &::after {
+      transform: none;
+    }
+  }
+}
+
+.button:not(:disabled) {
+  @include active {
+    border-color: var(--fill);
+    background-size: 100% 100%;
+    color: var(--on);
+  }
+}
+
+.logo__mark path {
+  transform-origin: 50% 50%;
+  transition: transform var(--draw);
+}
+
+.logo {
+  @include active {
+    .logo__mark path {
+      transform: scale(0.82);
+    }
+  }
+}
+
+.faq summary h3 {
+  transition: color var(--fast);
+}
+
+.faq summary {
+  @include active {
+    h3,
+    .icon {
+      color: var(--red-text);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot img,
+  .shot::after,
+  .shot .shot__label.shot__label,
+  .pic img,
+  .team__photo img,
+  .logo__mark path {
+    transform: none !important;
+  }
+}

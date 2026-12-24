@@ -1,6 +1,7 @@
 /* Golden hour calculator with a table of the year and advice for the soft light. */
 import { CITIES } from "../../js/lib/sun.js";
-import { crumbs, faq, faqLd, ICON, photo } from "../parts.mjs";
+import { crumbs, faq, faqLd, ICON } from "../parts.mjs";
+import { shot } from "../shots.mjs";
 
 const QUESTIONS = [
   ["What is the golden hour in photography?", "The time shortly after sunrise and before sunset when the sun stands low. Its light passes through more air, which makes it warmer and softer. This page counts from 4 degrees under the horizon to 6 degrees over it."],
@@ -52,14 +53,14 @@ export default {
       </section>
       </div>
       <section class="band wrap duo duo--picture">
-        ${photo("denim", { sizes: "(min-width: 900px) 40vw, 100vw" })}
+        ${shot("denim", { sizes: "(min-width: 900px) 55vw, 100vw" })}
         <div class="prose">
           <h2>Four ways to use low sun</h2>
           <h3>From behind</h3><p>Put the sun behind the hair and expose for the face. Open the aperture and shade the lens with your hand.</p>
           <h3>From the side</h3><p>Turn the sitter until the nose shadow touches the cheek. A white wall or shirt on the other side fills the dark half.</p>
           <h3>Through something</h3><p>Slats, leaves or a fence draw stripes on a face. Move the sitter, not the camera, until an eye is in the light.</p>
           <h3>After it is gone</h3><p>Ten minutes after sunset the sky is one enormous softbox. Raise the ISO and carry on.</p>
-          <a class="more" href="/what-to-wear/">What to wear for warm light ${ICON.arrow}</a>
+          <a class="more" href="/what-to-wear/">What to wear for warm light</a>
         </div>
       </section>
       <section class="band wrap narrow"><h2>Questions about the golden hour</h2>${faq(QUESTIONS)}</section>`,

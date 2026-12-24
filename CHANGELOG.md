@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.1.0 (2026-12-24)
+
+### Added
+
+- Answers to the pointer and the keyboard: photographs grow inside their frames, the marks of the viewfinder close in, captions slide up, links draw a line, buttons fill from the left. Nothing moves with reduced motion, and on touch screens the captions stay open.
+- Titles on the photographs of the home page, the studio and the team; the pictures of the sessions lead to the gallery.
+
+### Changed
+
+- New type: a heavy wide display face made from Hubot Sans with Source Sans 3 for the text, both served from the site.
+- Square corners, no arrows after links, square list marks, shorter gaps between sections, the introduction of a page beside its title.
+- The page margin on wide screens leaves room for the two round buttons.
+
+### Fixed
+
+- The table of sessions made the page wider than the phone.
+
 ## 2.0.0 (2026-12-24)
 
 ### Added

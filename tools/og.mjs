@@ -49,7 +49,7 @@ if (!only || only === "og") {
     const card = await open("/404.html", { viewport: { width: 1200, height: 630 } });
     await card.evaluate(
       ({ title, shot }) => {
-        document.body.innerHTML = `<div style="display:grid;grid-template-columns:470px 1fr;width:1200px;height:630px;background:var(--ground)"><div style="display:flex;flex-direction:column;justify-content:space-between;padding:52px 40px 52px 56px"><span class="logo" style="font-size:30px">${document.querySelector(".logo__mark").outerHTML}<span>FrameVision</span></span><h1 style="font-size:60px;margin:0">${title}</h1><span style="font-size:22px;color:var(--muted)">framevision.dawidolko.pl</span></div><div style="background:url(data:image/png;base64,${shot}) 0 0/cover"></div></div>`;
+        document.body.innerHTML = `<div style="display:grid;grid-template-columns:470px 1fr;width:1200px;height:630px;background:var(--ground)"><div style="display:flex;flex-direction:column;justify-content:space-between;padding:52px 40px 52px 56px"><span class="logo" style="font-size:30px">${document.querySelector(".logo__mark").outerHTML}<span>FrameVision</span></span><h1 style="font-size:50px;margin:0">${title}</h1><span style="font-size:22px;color:var(--muted)">framevision.dawidolko.pl</span></div><div style="background:url(data:image/png;base64,${shot}) 0 0/cover"></div></div>`;
         document.querySelector(".logo svg").style.cssText = "width:42px;height:42px";
       },
       { title, shot },

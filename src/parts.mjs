@@ -8,7 +8,6 @@ export const SITE = "https://framevision.dawidolko.pl";
 
 const line = (d) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
 export const ICON = {
-  arrow: line('<path d="M5 12h14m-6-6 6 6-6 6"/>'),
   down: '<svg class="icon icon--small" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>',
   left: line('<path d="m14.5 6-6 6 6 6"/>'),
   right: line('<path d="m9.5 6 6 6-6 6"/>'),
@@ -95,7 +94,7 @@ function header(path) {
       <div class="menu-panel" id="menu-panel" hidden>
         <div class="menu-panel__row wrap">
           <ul class="menu-panel__kinds">
-            ${KINDS.map((kind) => `<li><a href="/sessions/#${kind.id}">${photo(KIND_PHOTO[kind.id], { sizes: "200px", alt: "" })}<strong>${kind.name}</strong><span>${KIND_LINE[kind.id]}</span></a></li>`).join("\n            ")}
+            ${KINDS.map((kind) => `<li><a href="/sessions/#${kind.id}"><span class="pic">${photo(KIND_PHOTO[kind.id], { sizes: "220px", alt: "" })}</span><strong>${kind.name}</strong><span>${KIND_LINE[kind.id]}</span></a></li>`).join("\n            ")}
           </ul>
           <div class="menu-panel__side">
             <a href="/sessions/">Compare all sessions</a>
@@ -218,7 +217,8 @@ export function render(page, body) {
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/framevision-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/framevision-text.woff2" as="font" type="font/woff2" crossorigin>
     ${page.preload || ""}
     <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/main.css">

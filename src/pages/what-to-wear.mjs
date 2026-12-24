@@ -1,5 +1,6 @@
 /* Guide: clothes for a photo session, with colours that can be compared on a portrait. */
-import { crumbs, faq, faqLd, ICON, photo } from "../parts.mjs";
+import { crumbs, faq, faqLd } from "../parts.mjs";
+import { shot } from "../shots.mjs";
 
 const QUESTIONS = [
   ["What colours look best in portrait photos?", "Mid tones: olive, rust, navy, burgundy, denim, grey. They are darker than the face and lighter than the shadows, so the eye goes to the face first."],
@@ -26,9 +27,9 @@ export default {
         <p class="lead">A camera sees contrast first and clothes second. Choose things that leave the face as the brightest, sharpest part of the picture.</p>
       </section>
       <section class="wrap compare">
-        <figure>${photo("hat", { sizes: "(min-width: 800px) 33vw, 100vw", eager: true })}<figcaption><strong>One strong colour.</strong> It works because everything else is dark or neutral.</figcaption></figure>
-        <figure>${photo("denim", { sizes: "(min-width: 800px) 33vw, 100vw" })}<figcaption><strong>Texture instead of pattern.</strong> Washed denim keeps its folds in hard light.</figcaption></figure>
-        <figure>${photo("glasses", { sizes: "(min-width: 800px) 33vw, 100vw" })}<figcaption><strong>Tone on tone.</strong> A light knit on a light ground leaves only the face and the glasses.</figcaption></figure>
+        <figure>${shot("hat", { sizes: "(min-width: 800px) 33vw, 100vw", eager: true, line: false })}<figcaption><strong>One strong colour.</strong> It works because everything else is dark or neutral.</figcaption></figure>
+        <figure>${shot("denim", { sizes: "(min-width: 800px) 33vw, 100vw", line: false })}<figcaption><strong>Texture instead of pattern.</strong> Washed denim keeps its folds in hard light.</figcaption></figure>
+        <figure>${shot("glasses", { sizes: "(min-width: 800px) 33vw, 100vw", line: false })}<figcaption><strong>Tone on tone.</strong> A light knit on a light ground leaves only the face and the glasses.</figcaption></figure>
       </section>
       <section class="band wrap">
         <h2>By kind of session</h2>
@@ -48,5 +49,5 @@ export default {
         <div><h2>Necklines, sleeves, glasses</h2><p>A V-neck or an open collar makes the neck longer, a high collar frames the jaw. Sleeves to the wrist or the elbow keep the attention on the face, a sleeve that ends at the widest part of the arm does not.</p><p>Keep your glasses on if you wear them every day. Tilt them down by a few millimetres and the reflection of the light goes away.</p></div>
         <div><h2>The evening before</h2><ul class="ticks"><li>Iron or steam, then hang, never fold</li><li>Empty the pockets</li><li>Check collars for make-up and pet hair</li><li>Take off a tight watch or hair band an hour before</li><li>Pack one plain spare top</li></ul><a class="button" href="/plan/?kind=portrait">Get a checklist for your session</a></div>
       </section>
-      <section class="band wrap narrow"><h2>Questions about clothes</h2>${faq(QUESTIONS)}<p class="after"><a class="more" href="/golden-hour/">Check the light on your day ${ICON.arrow}</a></p></section>`,
+      <section class="band wrap narrow"><h2>Questions about clothes</h2>${faq(QUESTIONS)}<p class="after"><a class="more" href="/golden-hour/">Check the light on your day</a></p></section>`,
 };

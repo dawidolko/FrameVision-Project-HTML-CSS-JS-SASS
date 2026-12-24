@@ -1,6 +1,7 @@
 /* Home: the working viewfinder, then the way into every other page. */
 import { KINDS, lengthLabel } from "../../js/lib/session.js";
-import { faq, faqLd, ICON, KIND_LINE, KIND_PHOTO, photo } from "../parts.mjs";
+import { faq, faqLd, KIND_LINE, KIND_PHOTO, photo } from "../parts.mjs";
+import { shot } from "../shots.mjs";
 import { finder } from "../finder.mjs";
 
 const QUESTIONS = [
@@ -35,22 +36,22 @@ export default {
 
       <section class="band" id="gallery">
         <div class="wrap">
-          <div class="head"><h2>From the gallery</h2><a class="more" href="/gallery/">All photographs ${ICON.arrow}</a></div>
+          <div class="head"><h2>From the gallery</h2><a class="more" href="/gallery/">All photographs</a></div>
           <div class="spread">
-            <a class="spread__a" href="/gallery/?kind=portrait">${photo("hat", { sizes: "(min-width: 800px) 30vw, 50vw" })}</a>
-            <a class="spread__b" href="/gallery/?kind=place">${photo("camora", { sizes: "(min-width: 800px) 45vw, 100vw" })}</a>
-            <a class="spread__c" href="/gallery/?kind=work">${photo("barber", { sizes: "(min-width: 800px) 25vw, 50vw" })}</a>
-            <a class="spread__d" href="/gallery/?kind=portrait">${photo("shades", { sizes: "(min-width: 800px) 22vw, 50vw" })}</a>
-            <a class="spread__e" href="/gallery/?kind=work">${photo("window", { sizes: "(min-width: 800px) 22vw, 50vw" })}</a>
+            ${shot("hat", { cls: "spread__a", sizes: "(min-width: 800px) 40vw, 50vw" })}
+            ${shot("camora", { cls: "spread__b", sizes: "(min-width: 800px) 60vw, 100vw" })}
+            ${shot("barber", { cls: "spread__c", sizes: "(min-width: 800px) 22vw, 50vw" })}
+            ${shot("shades", { cls: "spread__d", sizes: "(min-width: 800px) 22vw, 50vw" })}
+            ${shot("window", { cls: "spread__e", sizes: "(min-width: 800px) 22vw, 50vw" })}
           </div>
         </div>
       </section>
 
       <section class="band wrap" id="services">
-        <div class="head"><h2>Sessions</h2><a class="more" href="/sessions/">Compare them ${ICON.arrow}</a></div>
+        <div class="head"><h2>Sessions</h2><a class="more" href="/sessions/">Compare them</a></div>
         <ul class="rows">
           ${KINDS.map(
-            (kind) => `<li><a href="/plan/?kind=${kind.id}">${photo(KIND_PHOTO[kind.id], { sizes: "120px", alt: "" })}<strong>${kind.name}</strong><span class="rows__line">${KIND_LINE[kind.id]}</span><span class="rows__time">from ${lengthLabel(kind.minutes)}</span><span class="rows__go">Plan ${ICON.arrow}</span></a></li>`,
+            (kind) => `<li><a href="/plan/?kind=${kind.id}"><span class="pic">${photo(KIND_PHOTO[kind.id], { sizes: "160px", alt: "" })}</span><strong>${kind.name}</strong><span class="rows__line">${KIND_LINE[kind.id]}</span><span class="rows__time">from ${lengthLabel(kind.minutes)}</span><span class="rows__go"><span class="draw">Plan</span></span></a></li>`,
           ).join("\n          ")}
         </ul>
       </section>
@@ -63,19 +64,19 @@ export default {
             <a class="button button--invert" href="/golden-hour/">Find the golden hour</a>
           </div>
           <ul class="linklist">
-            <li><a href="/exposure/"><strong>Exposure simulator</strong><span>Four assignments with aperture, shutter and ISO</span>${ICON.arrow}</a></li>
-            <li><a href="/golden-hour/"><strong>Golden hour calculator</strong><span>Sunrise, sunset and soft light for eight cities</span>${ICON.arrow}</a></li>
-            <li><a href="/what-to-wear/"><strong>What to wear</strong><span>Colours, patterns and necklines that photograph well</span>${ICON.arrow}</a></li>
+            <li><a href="/exposure/"><strong>Exposure simulator</strong><span>Four assignments with aperture, shutter and ISO</span></a></li>
+            <li><a href="/golden-hour/"><strong>Golden hour calculator</strong><span>Sunrise, sunset and soft light for eight cities</span></a></li>
+            <li><a href="/what-to-wear/"><strong>What to wear</strong><span>Colours, patterns and necklines that photograph well</span></a></li>
           </ul>
         </div>
       </section>
 
       <section class="band wrap duo duo--picture" id="about">
-        ${photo("room", { sizes: "(min-width: 900px) 55vw, 100vw" })}
+        ${shot("room", { sizes: "(min-width: 900px) 55vw, 100vw" })}
         <div>
           <h2>One white room, three photographers</h2>
           <p>Daylight from two tall windows, a 3 metre paper backdrop, softboxes on rails and a make-up table by the door. That is the whole studio, and it is enough.</p>
-          <a class="more" href="/studio/">Meet the team ${ICON.arrow}</a>
+          <a class="more" href="/studio/">Meet the team</a>
         </div>
       </section>
 

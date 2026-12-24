@@ -1,4 +1,4 @@
-/* One set of controls: buttons, chips, segments, switches, fields, select, calendar parts. */
+/* One set of controls: buttons, chips, segments, switches, fields, select, calendar parts. Before the script runs the native select carries the same chevron as the scripted one. */
 .button,
 .icon-button {
   display: inline-flex;
@@ -7,20 +7,14 @@
   gap: 10px;
   min-height: 44px;
   border: 1px solid var(--edge);
-  border-radius: 6px;
-  background: transparent;
+  background-color: transparent;
   color: var(--ink);
   font: inherit;
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--fast), border-color var(--fast), color var(--fast), transform var(--fast);
-
-  &:hover {
-    border-color: var(--ink);
-    background: color-mix(in srgb, var(--ink) 7%, transparent);
-  }
+  transition: background-color var(--fast), background-size var(--draw), border-color var(--fast), color var(--fast), transform var(--fast);
 
   &:active {
     transform: translateY(1px);
@@ -36,7 +30,12 @@
 }
 
 .button {
+  --fill: var(--ink);
+  --on: var(--ground);
   padding: 10px 20px;
+  background-image: linear-gradient(var(--fill) 0 0);
+  background-repeat: no-repeat;
+  background-size: 0 100%;
 
   .icon:first-child {
     width: 20px;
@@ -47,13 +46,8 @@
 
 .button--main {
   border-color: var(--red);
-  background: var(--red);
+  background-color: var(--red);
   color: #fff;
-
-  &:hover {
-    border-color: var(--red-deep);
-    background: var(--red-deep);
-  }
 }
 
 .button--large {
@@ -67,14 +61,10 @@
 }
 
 .button--invert {
+  --fill: var(--band-ink);
+  --on: var(--band);
   border-color: var(--band-ink);
   color: var(--band-ink);
-
-  &:hover {
-    border-color: var(--band-ink);
-    background: var(--band-ink);
-    color: var(--band);
-  }
 }
 
 .icon-button svg:not(.icon) {
@@ -92,9 +82,12 @@
   padding: 0;
   border-color: transparent;
 
-  &:disabled,
-  &:hover {
+  &:disabled {
     border-color: transparent;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--ink) 9%, transparent);
   }
 }
 
@@ -121,7 +114,6 @@
   min-height: 44px;
   padding: 8px 16px;
   border: 1px solid var(--edge);
-  border-radius: 22px;
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -137,7 +129,8 @@
   }
 
   &:hover {
-    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    border-color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
   }
 
   &[aria-pressed="true"] {
@@ -157,7 +150,6 @@
   min-width: 0;
   padding: 3px;
   border: 1px solid var(--edge);
-  border-radius: 8px;
 
   label {
     position: relative;
@@ -177,7 +169,6 @@
     place-items: center;
     min-height: 38px;
     padding: 6px 14px;
-    border-radius: 5px;
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.2;
@@ -294,7 +285,6 @@ select {
   min-height: 48px;
   padding: 10px 14px;
   border: 1px solid var(--edge);
-  border-radius: 6px;
   background: var(--raised);
   color: var(--ink);
   font: inherit;
@@ -315,7 +305,6 @@ input[type="date"] {
   min-width: 0;
 }
 
-/* Before the script runs the native control carries the same chevron. */
 select {
   appearance: none;
   padding-right: 42px;
@@ -375,7 +364,6 @@ select {
   max-height: 252px;
   padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 8px;
   background: var(--raised);
   box-shadow: var(--shadow);
   overflow-y: auto;
@@ -392,7 +380,6 @@ select {
   gap: 12px;
   min-height: 44px;
   padding: 8px 10px;
-  border-radius: 4px;
   cursor: pointer;
 
   svg {
@@ -424,7 +411,6 @@ select {
   display: flex;
   align-items: center;
   border: 1px solid var(--edge);
-  border-radius: 6px;
   background: var(--raised);
 
   input[type] {
@@ -455,7 +441,6 @@ select {
 .day-field .icon-button {
   flex: none;
   width: 48px;
-  border-radius: 5px;
 }
 
 .check {
@@ -482,7 +467,6 @@ select {
     width: 24px;
     height: 24px;
     border: 1px solid var(--edge);
-    border-radius: 5px;
     background: var(--raised);
   }
 
@@ -531,7 +515,6 @@ select {
   width: max-content;
   max-width: min(440px, calc(100vw - 176px));
   padding: 14px 20px;
-  border-radius: 6px;
   background: var(--band);
   color: var(--band-ink);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--band-ink) 25%, transparent), var(--shadow);

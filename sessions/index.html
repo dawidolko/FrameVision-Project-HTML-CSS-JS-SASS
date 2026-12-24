@@ -27,7 +27,8 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/framevision-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/framevision-text.woff2" as="font" type="font/woff2" crossorigin>
     
     <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/main.css">
@@ -67,11 +68,11 @@
       <div class="menu-panel" id="menu-panel" hidden>
         <div class="menu-panel__row wrap">
           <ul class="menu-panel__kinds">
-            <li><a href="/sessions/#portrait"><img src="/img/photos/hat-640.webp" srcset="/img/photos/hat-400.webp 400w, /img/photos/hat-640.webp 640w" sizes="200px" width="640" height="960" alt="" loading="lazy" decoding="async"><strong>Portrait</strong><span>One person, one hour, a few good frames</span></a></li>
-            <li><a href="/sessions/#headshot"><img src="/img/photos/glasses-800.webp" srcset="/img/photos/glasses-400.webp 400w, /img/photos/glasses-800.webp 800w, /img/photos/glasses-1024.webp 1024w" sizes="200px" width="1024" height="1536" alt="" loading="lazy" decoding="async"><strong>Business headshots</strong><span>The same light for the whole team</span></a></li>
-            <li><a href="/sessions/#family"><img src="/img/photos/room-800.webp" srcset="/img/photos/room-400.webp 400w, /img/photos/room-800.webp 800w, /img/photos/room-1024.webp 1024w" sizes="200px" width="1024" height="683" alt="" loading="lazy" decoding="async"><strong>Family</strong><span>Short, loud and well timed</span></a></li>
-            <li><a href="/sessions/#wedding"><img src="/img/photos/photographer-800.webp" srcset="/img/photos/photographer-400.webp 400w, /img/photos/photographer-800.webp 800w, /img/photos/photographer-1024.webp 1024w" sizes="200px" width="1024" height="1536" alt="" loading="lazy" decoding="async"><strong>Wedding</strong><span>A full day, from the first shirt to the last dance</span></a></li>
-            <li><a href="/sessions/#product"><img src="/img/photos/seamless-800.webp" srcset="/img/photos/seamless-400.webp 400w, /img/photos/seamless-800.webp 800w, /img/photos/seamless-1024.webp 1024w" sizes="200px" width="1024" height="1024" alt="" loading="lazy" decoding="async"><strong>Product</strong><span>Clean angles on white paper</span></a></li>
+            <li><a href="/sessions/#portrait"><span class="pic"><img src="/img/photos/hat-640.webp" srcset="/img/photos/hat-400.webp 400w, /img/photos/hat-640.webp 640w" sizes="220px" width="640" height="960" alt="" loading="lazy" decoding="async"></span><strong>Portrait</strong><span>One person, one hour, a few good frames</span></a></li>
+            <li><a href="/sessions/#headshot"><span class="pic"><img src="/img/photos/glasses-800.webp" srcset="/img/photos/glasses-400.webp 400w, /img/photos/glasses-800.webp 800w, /img/photos/glasses-1024.webp 1024w" sizes="220px" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span><strong>Business headshots</strong><span>The same light for the whole team</span></a></li>
+            <li><a href="/sessions/#family"><span class="pic"><img src="/img/photos/room-800.webp" srcset="/img/photos/room-400.webp 400w, /img/photos/room-800.webp 800w, /img/photos/room-1024.webp 1024w" sizes="220px" width="1024" height="683" alt="" loading="lazy" decoding="async"></span><strong>Family</strong><span>Short, loud and well timed</span></a></li>
+            <li><a href="/sessions/#wedding"><span class="pic"><img src="/img/photos/photographer-800.webp" srcset="/img/photos/photographer-400.webp 400w, /img/photos/photographer-800.webp 800w, /img/photos/photographer-1024.webp 1024w" sizes="220px" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span><strong>Wedding</strong><span>A full day, from the first shirt to the last dance</span></a></li>
+            <li><a href="/sessions/#product"><span class="pic"><img src="/img/photos/seamless-800.webp" srcset="/img/photos/seamless-400.webp 400w, /img/photos/seamless-800.webp 800w, /img/photos/seamless-1024.webp 1024w" sizes="220px" width="1024" height="1024" alt="" loading="lazy" decoding="async"></span><strong>Product</strong><span>Clean angles on white paper</span></a></li>
           </ul>
           <div class="menu-panel__side">
             <a href="/sessions/">Compare all sessions</a>
@@ -114,17 +115,17 @@
           <table class="table">
             <thead><tr><th scope="col">Session</th><th scope="col">Time from</th><th scope="col">For</th><th scope="col">Finished pictures</th><th scope="col">Where</th><th scope="col"><span class="sr">Plan</span></th></tr></thead>
             <tbody>
-              <tr><th scope="row"><a href="#portrait">Portrait</a></th><td>1 h</td><td>up to 3 people</td><td>10 to 15</td><td>studio, outdoors</td><td><a class="more" href="/plan/?kind=portrait">Plan<span class="sr"> a portrait session</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></td></tr>
-              <tr><th scope="row"><a href="#headshot">Business headshots</a></th><td>30 min</td><td>up to 20 people</td><td>3 to 5 each</td><td>studio, your place</td><td><a class="more" href="/plan/?kind=headshot">Plan<span class="sr"> a business headshots session</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></td></tr>
-              <tr><th scope="row"><a href="#family">Family</a></th><td>1 h 15 min</td><td>up to 12 people</td><td>20 to 30</td><td>studio, outdoors, your place</td><td><a class="more" href="/plan/?kind=family">Plan<span class="sr"> a family session</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></td></tr>
-              <tr><th scope="row"><a href="#wedding">Wedding</a></th><td>8 h</td><td>up to 200 guests</td><td>300 to 500</td><td>your place</td><td><a class="more" href="/plan/?kind=wedding">Plan<span class="sr"> a wedding session</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></td></tr>
-              <tr><th scope="row"><a href="#product">Product</a></th><td>2 h</td><td>up to 40 items</td><td>4 of each item</td><td>studio</td><td><a class="more" href="/plan/?kind=product">Plan<span class="sr"> a product session</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></td></tr>
+              <tr><th scope="row"><a href="#portrait">Portrait</a></th><td>1 h</td><td>up to 3 people</td><td>10 to 15</td><td>studio, outdoors</td><td><a class="more" href="/plan/?kind=portrait">Plan<span class="sr"> a portrait session</span></a></td></tr>
+              <tr><th scope="row"><a href="#headshot">Business headshots</a></th><td>30 min</td><td>up to 20 people</td><td>3 to 5 each</td><td>studio, your place</td><td><a class="more" href="/plan/?kind=headshot">Plan<span class="sr"> a business headshots session</span></a></td></tr>
+              <tr><th scope="row"><a href="#family">Family</a></th><td>1 h 15 min</td><td>up to 12 people</td><td>20 to 30</td><td>studio, outdoors, your place</td><td><a class="more" href="/plan/?kind=family">Plan<span class="sr"> a family session</span></a></td></tr>
+              <tr><th scope="row"><a href="#wedding">Wedding</a></th><td>8 h</td><td>up to 200 guests</td><td>300 to 500</td><td>your place</td><td><a class="more" href="/plan/?kind=wedding">Plan<span class="sr"> a wedding session</span></a></td></tr>
+              <tr><th scope="row"><a href="#product">Product</a></th><td>2 h</td><td>up to 40 items</td><td>4 of each item</td><td>studio</td><td><a class="more" href="/plan/?kind=product">Plan<span class="sr"> a product session</span></a></td></tr>
             </tbody>
           </table>
         </div>
       </section>
       <section class="wrap kind" id="portrait">
-        <img src="/img/photos/denim-640.webp" srcset="/img/photos/denim-400.webp 400w, /img/photos/denim-640.webp 640w" sizes="(min-width: 900px) 40vw, 100vw" width="640" height="800" alt="Bearded man in a denim shirt and bandana leaning against sunlit wooden slats" loading="lazy" decoding="async">
+        <a class="shot" href="/gallery/?kind=portrait"><img src="/img/photos/denim-640.webp" srcset="/img/photos/denim-400.webp 400w, /img/photos/denim-640.webp 640w" sizes="(min-width: 900px) 55vw, 100vw" width="640" height="800" alt="Bearded man in a denim shirt and bandana leaning against sunlit wooden slats" loading="lazy" decoding="async"><span class="shot__label"><strong>Hard light</strong><span class="shot__line"><span>Direct sun gives shadows with an edge.</span></span></span></a>
         <div class="kind__text">
           <h2>Portrait</h2>
           <p>One person in front of one large light. We start with ten frames that nobody will ever see, because the first ten are always stiff. After that the shoulders drop and the session begins.</p>
@@ -133,7 +134,7 @@
         </div>
       </section>
       <section class="wrap kind kind--flip" id="headshot">
-        <img src="/img/photos/glasses-800.webp" srcset="/img/photos/glasses-400.webp 400w, /img/photos/glasses-800.webp 800w, /img/photos/glasses-1024.webp 1024w" sizes="(min-width: 900px) 40vw, 100vw" width="1024" height="1536" alt="Smiling woman with long brown hair and round glasses in front of a plain grey-beige backdrop" loading="lazy" decoding="async">
+        <a class="shot" href="/gallery/?kind=portrait"><img src="/img/photos/glasses-800.webp" srcset="/img/photos/glasses-400.webp 400w, /img/photos/glasses-800.webp 800w, /img/photos/glasses-1024.webp 1024w" sizes="(min-width: 900px) 55vw, 100vw" width="1024" height="1536" alt="Smiling woman with long brown hair and round glasses in front of a plain grey-beige backdrop" loading="lazy" decoding="async"><span class="shot__label"><strong>Headshot, grey paper</strong><span class="shot__line"><span>Even light on both cheeks and a plain ground.</span></span></span></a>
         <div class="kind__text">
           <h2>Business headshots</h2>
           <p>Everybody gets the same distance, the same light and the same background, so a person who joins next year still matches the rest of the page.</p>
@@ -142,7 +143,7 @@
         </div>
       </section>
       <section class="wrap kind" id="family">
-        <img src="/img/photos/room-800.webp" srcset="/img/photos/room-400.webp 400w, /img/photos/room-800.webp 800w, /img/photos/room-1024.webp 1024w" sizes="(min-width: 900px) 40vw, 100vw" width="1024" height="683" alt="White photography studio with softboxes, a paper backdrop and a wooden floor" loading="lazy" decoding="async">
+        <a class="shot" href="/gallery/?kind=studio"><img src="/img/photos/room-800.webp" srcset="/img/photos/room-400.webp 400w, /img/photos/room-800.webp 800w, /img/photos/room-1024.webp 1024w" sizes="(min-width: 900px) 55vw, 100vw" width="1024" height="683" alt="White photography studio with softboxes, a paper backdrop and a wooden floor" loading="lazy" decoding="async"><span class="shot__label"><strong>The studio, morning</strong><span class="shot__line"><span>Paper backdrop, softboxes, wooden floor.</span></span></span></a>
         <div class="kind__text">
           <h2>Family</h2>
           <p>Children give you twenty good minutes. The light is ready before they come in, the toys are out, and the group picture is taken first.</p>
@@ -151,7 +152,7 @@
         </div>
       </section>
       <section class="wrap kind kind--flip" id="wedding">
-        <img src="/img/photos/photographer-800.webp" srcset="/img/photos/photographer-400.webp 400w, /img/photos/photographer-800.webp 800w, /img/photos/photographer-1024.webp 1024w" sizes="(min-width: 900px) 40vw, 100vw" width="1024" height="1536" alt="Photographer looking past a camera held up to the eye" loading="lazy" decoding="async">
+        <a class="shot" href="/gallery/?kind=work"><img src="/img/photos/photographer-800.webp" srcset="/img/photos/photographer-400.webp 400w, /img/photos/photographer-800.webp 800w, /img/photos/photographer-1024.webp 1024w" sizes="(min-width: 900px) 55vw, 100vw" width="1024" height="1536" alt="Photographer looking past a camera held up to the eye" loading="lazy" decoding="async"><span class="shot__label"><strong>Behind the camera</strong><span class="shot__line"><span>One eye behind the camera, one in front of it.</span></span></span></a>
         <div class="kind__text">
           <h2>Wedding</h2>
           <p>Two photographers, from the first ironed shirt to the last dance. One stays with the couple, the other with the guests.</p>
@@ -160,7 +161,7 @@
         </div>
       </section>
       <section class="wrap kind" id="product">
-        <img src="/img/photos/seamless-800.webp" srcset="/img/photos/seamless-400.webp 400w, /img/photos/seamless-800.webp 800w, /img/photos/seamless-1024.webp 1024w" sizes="(min-width: 900px) 40vw, 100vw" width="1024" height="1024" alt="Empty studio set: a stool on white paper between two softboxes" loading="lazy" decoding="async">
+        <a class="shot" href="/gallery/?kind=studio"><img src="/img/photos/seamless-800.webp" srcset="/img/photos/seamless-400.webp 400w, /img/photos/seamless-800.webp 800w, /img/photos/seamless-1024.webp 1024w" sizes="(min-width: 900px) 55vw, 100vw" width="1024" height="1024" alt="Empty studio set: a stool on white paper between two softboxes" loading="lazy" decoding="async"><span class="shot__label"><strong>Before the first frame</strong><span class="shot__line"><span>White paper swept to the floor, so there is no line behind the subject.</span></span></span></a>
         <div class="kind__text">
           <h2>Product</h2>
           <p>Your things on white paper, from the angles your shop needs, with a colour chart in the first frame so that red stays red.</p>
