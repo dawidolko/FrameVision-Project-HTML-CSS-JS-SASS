@@ -1,0 +1,31 @@
+/* The printed session plan: the summary alone, black on white, on one page. */
+@media print {
+  .site-header,
+  .site-footer,
+  .planner__form,
+  .page-head .lead,
+  .crumbs,
+  .summary__actions,
+  .summary__note,
+  .supb,
+  .toast,
+  [class^="a11yp"],
+  .planner ~ .band {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .planner {
+    display: block;
+  }
+
+  .summary {
+    position: static;
+    padding: 0;
+    box-shadow: none;
+  }
+}

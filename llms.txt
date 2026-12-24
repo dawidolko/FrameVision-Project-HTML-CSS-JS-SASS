@@ -1,11 +1,18 @@
-# FrameVision Studio
+# FrameVision
 
-> FrameVision Studio is a demo photography studio site with portrait, business, wedding, family and product sessions, built with HTML, SASS and JavaScript.
+> Demonstration site of a photography studio with a working viewfinder: aperture, shutter speed, ISO and focus change a live picture. The studio itself is invented and takes no bookings.
 
 ## Pages
 
-- [Home](https://framevision.dawidolko.pl/): Studio introduction, services, team, testimonials, working hours and booking form.
+- [Home](https://framevision.dawidolko.pl/): Set the aperture, shutter and ISO and see the picture react. Browse the gallery and plan a portrait, family, wedding or product session.
+- [Gallery](https://framevision.dawidolko.pl/gallery/): Portraits, people at work, interiors and the studio itself: thirteen photographs with notes on the light, in a gallery that works from the keyboard.
+- [Sessions](https://framevision.dawidolko.pl/sessions/): Portrait, headshot, family, wedding and product photography compared: how long each takes, how many people fit and how many pictures come out.
+- [Session planner](https://framevision.dawidolko.pl/plan/): Choose the kind of session, a day and an hour, and get a plan with a checklist to print or add to your calendar. Nothing you type leaves your browser.
+- [Exposure simulator](https://framevision.dawidolko.pl/exposure/): Learn aperture, shutter speed and ISO on a live picture. See background blur, camera shake and grain change, read the meter and solve four assignments.
+- [Golden hour](https://framevision.dawidolko.pl/golden-hour/): Sunrise, sunset and golden hour for any day in Kraków, Warsaw, London, Berlin, New York and more, with a table of the year and tips for portraits.
+- [What to wear](https://framevision.dawidolko.pl/what-to-wear/): Colours, patterns and necklines that work in portraits, a table by kind of session, and a list to check the evening before the photo shoot.
+- [Studio](https://framevision.dawidolko.pl/studio/): A white room with two windows, a paper backdrop and softboxes on rails, three photographers and the opening hours of the FrameVision demonstration.
 
 ## Source
 
-- [GitHub repository](https://github.com/dawidolko/FrameVision-Project-HTML-CSS-JS-SASS): Source code and setup notes for the project.
+- [GitHub repository](https://github.com/dawidolko/FrameVision-Project-HTML-CSS-JS-SASS): HTML, SCSS and JavaScript without a framework, MIT licence.
