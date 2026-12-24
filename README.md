@@ -4,7 +4,7 @@
 
 # FrameVision
 
-> 📸 **A photography studio you can look through**: turn the aperture, shutter and ISO rings and the picture reacts as in a real camera
+> **A photography studio you can look through**: turn the aperture, shutter and ISO rings and the picture reacts as in a real camera
 
 **FrameVision** is a demonstration site of a photography studio. Its hero is a working viewfinder: tap to focus, change the exposure, press the shutter and keep the pictures on a roll. Around it stand a gallery, a session planner, an exposure simulator with assignments and a golden hour calculator.
 
@@ -16,11 +16,9 @@ It is written in HTML, SCSS and vanilla JavaScript. There is no framework, no tr
 ![WebGL](https://img.shields.io/badge/WebGL-2-990000?logo=webgl&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://framevision.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://framevision.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
-
-## 🎯 Key Features
+## Features
 
 - **A viewfinder with real optics.** The size of the blur at every point comes from the focal length, the aperture and the focus distance. The room and the sitter are blurred separately, so edges stay clean. Slow shutter speeds add hand shake, high ISO adds grain.
 - **A light meter and an automatic mode** that keeps the exposure while the aperture moves.
@@ -31,9 +29,7 @@ It is written in HTML, SCSS and vanilla JavaScript. There is no framework, no tr
 - **A golden hour calculator** after the NOAA solar equations, for eight cities and any day.
 - **Light and dark theme**, installable as an app, usable from the keyboard, still when motion is reduced.
 
----
-
-## 🧩 Pages
+## Pages
 
 | Address          | What it does                                               |
 | ---------------- | ---------------------------------------------------------- |
@@ -46,9 +42,7 @@ It is written in HTML, SCSS and vanilla JavaScript. There is no framework, no tr
 | `/what-to-wear/` | Clothes and colours for portraits.                         |
 | `/studio/`       | Room, team, hours, and what is made up on this site.       |
 
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 <p align="center">
   <img src="docs/readme/desktop.webp" alt="FrameVision on a desktop screen: headline, viewfinder and rings" width="74%">
@@ -59,17 +53,13 @@ It is written in HTML, SCSS and vanilla JavaScript. There is no framework, no tr
   <img src="docs/readme/planner.webp" alt="Session planner with calendar and summary" width="49%">
 </p>
 
----
-
-## 🎬 Demo
+## Demo
 
 <p align="center">
   <img src="docs/readme/demo.webp" alt="The aperture opens and closes, then the scene changes to a barber shop at night" width="80%">
 </p>
 
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Technology     | Role                                                          |
 | -------------- | ------------------------------------------------------------- |
@@ -79,9 +69,7 @@ It is written in HTML, SCSS and vanilla JavaScript. There is no framework, no tr
 | **WebGL 2**    | One fragment shader for blur, shake, exposure and grain.      |
 | **node:test**  | Logic tests and checks of the built pages.                    |
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 Node.js 20 or newer is needed only to change the site. To look at it, any static server will do.
 
@@ -96,15 +84,11 @@ npm test
 
 GitHub Pages serves the repository root, so commit the built files together with the source. `tools/og.mjs` makes the social pictures, the icons and the README screenshots again.
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 The rings are sliders with arrow keys, the focus points a radio group, the calendar a grid. An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device.
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 FrameVision-Project-HTML-CSS-JS-SASS/
@@ -124,16 +108,16 @@ FrameVision-Project-HTML-CSS-JS-SASS/
 
 The titles are set in a wide cut of [Hubot Sans](https://github.com/github/hubot-sans) and the text in [Source Sans 3](https://github.com/adobe-fonts/source-sans), both under the SIL Open Font License, see `fonts/OFL-framevision-display.txt` and `fonts/OFL-framevision-text.txt`.
 
----
+## Support
 
-## 📄 License
+If FrameVision was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
-MIT © [Dawid Olko](https://dawidolko.pl)
+## License
 
----
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl).
 
-## 👨‍💻 Author
+## Author
 
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
