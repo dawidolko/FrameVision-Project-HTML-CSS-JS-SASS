@@ -16,7 +16,7 @@ export default {
   title: "Golden Hour Calculator for Photographers | FrameVision",
   description: "Sunrise, sunset and golden hour for any day in Kraków, Warsaw, London, Berlin, New York and more, with a table of the year and tips for portraits.",
   og: "golden-hour",
-  ogAlt: "Golden hour calculator with the course of the day as a bar",
+  ogAlt: "Golden hour calculator with the times for Rzeszów and the course of the day as a bar",
   scripts: ["light.js"],
   ld: [{ "@type": "WebApplication", name: "FrameVision golden hour calculator", url: "https://framevision.dawidolko.pl/golden-hour/", applicationCategory: "UtilitiesApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true }, faqLd(QUESTIONS)],
   body: () => `

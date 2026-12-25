@@ -10,7 +10,7 @@ export default {
   title: "Portrait and Studio Photography Gallery | FrameVision",
   description: "Portraits, people at work, interiors and the studio itself: thirteen photographs with notes on the light in a gallery that works from the keyboard.",
   og: "gallery",
-  ogAlt: "Photographs from the gallery side by side",
+  ogAlt: "Gallery of portraits and studio photographs with filters by kind",
   scripts: ["gallery.js"],
   ld: [
     {

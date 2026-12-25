@@ -82,7 +82,7 @@ npm start        # http://localhost:4361
 npm test
 ```
 
-GitHub Pages serves the repository root, so commit the built files together with the source. `tools/og.mjs` makes the social pictures, the icons and the README screenshots again.
+GitHub Pages serves the repository root, so commit the built files together with the source. `tools/pictures.mjs` makes the icons and the README screenshots again; the pictures of shared links come from [standard/share](https://github.com/dawidolko/dawidolko/tree/main/standard/share).
 
 ## Accessibility
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Every shared page has a new picture: the page itself above a band with the logo, the name and the address.
+
 ## 2.1.0 (2026-12-24)
 
 ### Added

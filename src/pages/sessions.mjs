@@ -23,7 +23,7 @@ export default {
   title: "Photo Session Types Compared: Time, People | FrameVision",
   description: "Portrait, headshot, family, wedding and product photography compared: how long each takes, how many people fit and how many pictures come out.",
   og: "sessions",
-  ogAlt: "Photography studio with softboxes and a paper backdrop",
+  ogAlt: "Table that compares the kinds of photo session by time, people and place",
   ld: [faqLd(QUESTIONS)],
   body: () => `
       <section class="wrap page-head">

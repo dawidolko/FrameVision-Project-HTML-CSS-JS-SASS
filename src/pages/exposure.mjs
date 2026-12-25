@@ -16,7 +16,7 @@ export default {
   title: "Exposure Triangle Simulator: Aperture, ISO | FrameVision",
   description: "Learn aperture, shutter speed and ISO on a live picture. See background blur, camera shake and grain change, read the meter and solve four assignments.",
   og: "exposure",
-  ogAlt: "Exposure simulator showing a barber shop at night with the camera settings",
+  ogAlt: "Exposure simulator with a studio portrait, its depth of field and the assignments",
   scripts: ["finder.js"],
   preload: '<link rel="preload" as="image" href="/img/photos/studio-portrait-1500.webp" imagesrcset="/img/photos/studio-portrait-800.webp 800w, /img/photos/studio-portrait-1500.webp 1500w" imagesizes="(min-width: 1100px) 66vw, 100vw" fetchpriority="high">',
   ld: [{ "@type": "WebApplication", name: "FrameVision exposure simulator", url: "https://framevision.dawidolko.pl/exposure/", applicationCategory: "EducationalApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript and WebGL 2", isAccessibleForFree: true }, faqLd(QUESTIONS)],

@@ -15,7 +15,7 @@ export default {
   title: "Photo Session Planner: Date, Time, Checklist | FrameVision",
   description: "Choose the kind of session, a day and an hour, and get a plan with a checklist to print or add to your calendar. Nothing you type leaves your browser.",
   og: "plan",
-  ogAlt: "Session planner with a calendar and a summary of the plan",
+  ogAlt: "Session planner with five kinds of session in pictures and a summary of the plan",
   scripts: ["planner.js"],
   ld: [{ "@type": "WebApplication", name: "FrameVision session planner", url: "https://framevision.dawidolko.pl/plan/", applicationCategory: "LifestyleApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true }, faqLd(QUESTIONS)],
   body: () => `

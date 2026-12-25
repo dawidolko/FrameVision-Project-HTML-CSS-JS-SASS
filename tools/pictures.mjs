@@ -1,7 +1,8 @@
 /*
- * Makes the social pictures, the app icons and the README screenshots from
- * the running site. Needs a Chromium: PLAYWRIGHT=<path to playwright-core>
- * CHROME=<path to the browser> node tools/og.mjs, with the server started.
+ * Makes the app icons and the README screenshots from the running site. The
+ * pictures of shared links (img/og) are not drawn here: standard/share in
+ * github.com/dawidolko/dawidolko photographs the pages and adds the band. Needs a Chromium: PLAYWRIGHT=<path to playwright-core>
+ * CHROME=<path to the browser> node tools/pictures.mjs, with the server started.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -24,41 +25,6 @@ const barber = async (page) => {
   await page.evaluate(() => document.querySelector("input[value=barber]").click());
   await page.waitForTimeout(1800);
 };
-
-const CARDS = [
-  ["home", "/", "A photography studio you can look through", ".finder__view"],
-  ["gallery", "/gallery/", "Portrait and studio photography gallery", ".wall"],
-  ["sessions", "/sessions/", "Five kinds of photo session, compared", "#portrait img"],
-  ["plan", "/plan/", "Photo session planner", ".planner"],
-  ["exposure", "/exposure/", "Exposure triangle simulator", ".finder__view", barber],
-  ["golden-hour", "/golden-hour/", "Golden hour calculator", ".light__result"],
-  ["what-to-wear", "/what-to-wear/", "What to wear for a portrait photo session", ".compare"],
-  ["studio", "/studio/", "The photography studio", ".room img"],
-];
-
-if (!only || only === "og") {
-  mkdirSync(`${ROOT}img/og`, { recursive: true });
-  for (const [name, path, title, selector, before] of CARDS) {
-    const page = await open(path, { viewport: { width: 1200, height: 900 }, deviceScaleFactor: 1.5 });
-    if (before) await before(page);
-    await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), selector);
-    await page.waitForTimeout(500);
-    const box = await page.locator(selector).first().boundingBox();
-    const shot = (await page.screenshot({ clip: { x: Math.max(0, box.x), y: Math.max(73, box.y), width: Math.min(box.width, 1200 - Math.max(0, box.x)), height: Math.min(box.height - Math.max(0, 73 - box.y), 900 - Math.max(73, box.y)) } })).toString("base64");
-    await page.context().close();
-    const card = await open("/404.html", { viewport: { width: 1200, height: 630 } });
-    await card.evaluate(
-      ({ title, shot }) => {
-        document.body.innerHTML = `<div style="display:grid;grid-template-columns:470px 1fr;width:1200px;height:630px;background:var(--ground)"><div style="display:flex;flex-direction:column;justify-content:space-between;padding:52px 40px 52px 56px"><span class="logo" style="font-size:30px">${document.querySelector(".logo__mark").outerHTML}<span>FrameVision</span></span><h1 style="font-size:50px;margin:0">${title}</h1><span style="font-size:22px;color:var(--muted)">framevision.dawidolko.pl</span></div><div style="background:url(data:image/png;base64,${shot}) 0 0/cover"></div></div>`;
-        document.querySelector(".logo svg").style.cssText = "width:42px;height:42px";
-      },
-      { title, shot },
-    );
-    await card.waitForTimeout(300);
-    writeFileSync(`${ROOT}img/og/${name}.jpg`, await card.screenshot({ type: "jpeg", quality: 86 }));
-    await card.context().close();
-  }
-}
 
 if (!only || only === "icons") {
   const svg = readFileSync(`${ROOT}img/favicon.svg`, "utf8");

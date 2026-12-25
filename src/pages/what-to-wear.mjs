@@ -15,7 +15,7 @@ export default {
   title: "What to Wear for a Portrait Photo Session | FrameVision",
   description: "Colours, patterns and necklines that work in portraits, a table by kind of session, and a list to check the evening before the photo shoot.",
   og: "what-to-wear",
-  ogAlt: "Two portraits side by side: an orange sweater and a denim shirt",
+  ogAlt: "Three portraits side by side under the title What to wear for a portrait photo session",
   ld: [
     { "@type": "Article", headline: "What to wear for a portrait photo session", image: "https://framevision.dawidolko.pl/img/og/what-to-wear.jpg", inLanguage: "en", datePublished: "2026-12-24", author: { "@type": "Person", name: "Dawid Olko", url: "https://dawidolko.pl/" }, mainEntityOfPage: "https://framevision.dawidolko.pl/what-to-wear/" },
     faqLd(QUESTIONS),

@@ -17,7 +17,7 @@ export default {
   title: "Photography Studio with a Working Viewfinder | FrameVision",
   description: "Set the aperture, shutter and ISO and see the picture react. Browse the gallery and plan a portrait, family, wedding or product session.",
   og: "home",
-  ogAlt: "Viewfinder with a studio portrait and the aperture, shutter and ISO rings below it",
+  ogAlt: "The headline A photography studio you can look through beside a viewfinder with a studio portrait",
   scripts: ["finder.js"],
   preload: '<link rel="preload" as="image" href="/img/photos/studio-portrait-1500.webp" imagesrcset="/img/photos/studio-portrait-800.webp 800w, /img/photos/studio-portrait-1500.webp 1500w" imagesizes="(min-width: 1100px) 66vw, 100vw" fetchpriority="high">',
   ld: [faqLd(QUESTIONS)],

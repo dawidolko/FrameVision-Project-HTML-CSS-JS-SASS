@@ -14,7 +14,7 @@ export default {
   title: "The Photography Studio: Room, Team and Hours | FrameVision",
   description: "A white room with two windows, a paper backdrop and softboxes on rails, three photographers and the opening hours of the FrameVision demonstration.",
   og: "studio",
-  ogAlt: "White photography studio with softboxes and a wooden floor",
+  ogAlt: "White photography studio with softboxes and a laptop on a stand",
   body: () => `
       <section class="wrap page-head">
         ${crumbs("Studio")}
