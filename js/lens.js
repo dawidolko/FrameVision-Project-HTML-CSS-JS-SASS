@@ -2,6 +2,7 @@
  * WebGL2 renderer of the viewfinder picture. It blurs the room and the sitter
  * separately by the disc a real lens would draw at their distance, then adds
  * hand shake, exposure and sensor noise. It draws only when something changed.
+ * image: The picture of the sitter, for reading its outline.
  */
 
 const VERTEX = `#version 300 es
@@ -127,7 +128,6 @@ export class Lens {
     });
   }
 
-  /* The picture of the sitter, for reading its outline. */
   image(url) {
     return this.textures.get(url)?.image;
   }

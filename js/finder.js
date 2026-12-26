@@ -2,6 +2,11 @@
  * The working viewfinder: joins the lens renderer, the three rings, the focus
  * points, the meter and the roll of pictures taken. Settings and small copies
  * of the pictures stay on the visitor's device.
+ * defaults: The simulator starts from a plain middle setting, so that no assignment is solved for the
+ * visitor.
+ * Without WebGL2 the still photograph stays and only its brightness follows the rings.
+ * readOutline: A small copy of the sitter's transparency, to know what a focus point lies on.
+ * save: Draws the chosen picture again at full size, then goes back to the live view.
  */
 import { APERTURES, ASSIGNMENTS, ISOS, SHUTTERS, autoShutter, depthOfField, meter, meterLabel, shakeShare, shutterLabel } from "./lib/exposure.js";
 import { POINTS, SCENES, roomDistance } from "./lib/scenes.js";
@@ -61,7 +66,6 @@ export class Finder {
     return SCENES[this.sceneId];
   }
 
-  /* The simulator starts from a plain middle setting, so that no assignment is solved for the visitor. */
   defaults() {
     return { ...this.scene.settings, ...(this.lab ? { aperture: 5.6 } : {}) };
   }
@@ -71,7 +75,6 @@ export class Finder {
       this.lens = new Lens(this.canvas);
       await this.lens.load(this.scene);
     } catch {
-      /* Without WebGL2 the still photograph stays and only its brightness follows the rings. */
       this.lens = null;
       this.root.classList.add("is-still");
       this.update();
@@ -97,7 +100,6 @@ export class Finder {
     this.paint();
   }
 
-  /* A small copy of the sitter's transparency, to know what a focus point lies on. */
   readOutline() {
     this.outline = null;
     if (!this.scene.front) return;
@@ -401,7 +403,6 @@ export class Finder {
     this.frame.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
   }
 
-  /* Draws the chosen picture again at full size, then goes back to the live view. */
   async save(shot) {
     await this.recall(shot);
     const send = (blob) => {

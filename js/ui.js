@@ -1,6 +1,9 @@
 /*
  * What every page shares: the wide menu, the phone sheet, the theme button,
  * the select component, short messages and the entrance of sections.
+ * wideMenu: Wide menu: a button and the panel it opens.
+ * selects: Select: the native control stays in the form and keeps the value; a button and a listbox take over
+ * what is seen and used.
  */
 
 const root = document.documentElement;
@@ -22,7 +25,6 @@ export function toast(message) {
   box.timer = setTimeout(() => box.classList.remove("is-on"), 4200);
 }
 
-/* Wide menu: a button and the panel it opens. */
 function wideMenu() {
   const button = document.querySelector("[data-menu-button]");
   const panel = document.getElementById("menu-panel");
@@ -81,10 +83,6 @@ function theme() {
   name();
 }
 
-/*
- * Select: the native control stays in the form and keeps the value; a button
- * and a listbox take over what is seen and used.
- */
 let selects = 0;
 export function enhanceSelect(native) {
   selects += 1;

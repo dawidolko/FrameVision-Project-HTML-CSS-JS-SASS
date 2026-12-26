@@ -2,6 +2,7 @@
  * Build: joins the page parts into finished HTML files at the root of the
  * repository (GitHub Pages serves them from there), compiles the stylesheet
  * and writes the sitemap and llms.txt.
+ * yearTable: The table of the year is in the page before any script runs.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -28,7 +29,6 @@ const write = (path, text) => {
   writeFileSync(file, text);
 };
 
-/* The table of the year is in the page before any script runs. */
 function yearTable() {
   const city = CITIES[0];
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

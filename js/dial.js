@@ -2,8 +2,8 @@
  * A lens ring: an engraved scale that slides under a fixed mark. It is one
  * slider for assistive technology, and answers to dragging, tapping a value,
  * the two step buttons and the arrow, Home and End keys.
+ * STEP: Width of one value on the scale, the same as in the stylesheet.
  */
-/* Width of one value on the scale, the same as in the stylesheet. */
 const STEP = 56;
 
 export class Dial {
